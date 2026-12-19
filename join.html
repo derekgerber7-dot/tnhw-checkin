@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tara Neighbourhood Watch: become a member</title>
+<style>
+ body{margin:0;background:#eef0f3;font-family:Arial,Helvetica,sans-serif;color:#222}
+ .card{max-width:720px;margin:24px auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+ .logo{display:block;margin:0 auto 14px;width:240px;max-width:80%}
+ h1{font-size:22px;text-align:center;margin:6px 0 6px}
+ .intro{text-align:center;color:#555;margin:0 0 18px;line-height:1.45}
+ fieldset{border:1px solid #d5d9df;border-radius:8px;padding:12px 16px 16px;margin:0 0 16px}
+ legend{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#555;font-weight:bold;padding:0 6px}
+ label{display:block;font-size:13px;color:#555;margin:10px 0 4px}
+ input,select,textarea{width:100%;box-sizing:border-box;border:1px solid #c9ced6;border-radius:6px;padding:9px 10px;font:inherit;background:#fff}
+ textarea{min-height:60px}
+ .row{display:flex;gap:10px}.row>div{flex:1}.row>div.n{flex:0 0 110px}
+ .req::after{content:" *";color:#b42318}
+ .chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;color:#222;line-height:1.4}
+ .chk input{width:18px;height:18px;margin-top:1px;flex:0 0 18px;accent-color:#1e7e34}
+ .docs a{display:block;border:1px solid #d5d9df;border-radius:8px;padding:10px 12px;margin:6px 0;color:#1e5aa8;text-decoration:none}
+ .docs a:hover{background:#f5f7fa}
+ .hint{font-size:13px;margin-top:6px;min-height:16px;line-height:1.4}
+ .hint.good{color:#1e7e34}.hint.warn{color:#b45309}
+ .small{font-size:12px;color:#666;line-height:1.4}
+ .adult{border-top:1px dashed #d5d9df;padding-top:6px;margin-top:10px}
+ button{width:100%;background:#1e7e34;color:#fff;border:0;border-radius:8px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
+ button.sec{background:#fff;color:#1e7e34;border:1px solid #1e7e34;padding:8px;font-size:14px;width:auto;margin-top:10px}
+ button:disabled{opacity:.6}
+ .ok{background:#e8f5ec;border:1px solid #b7dfc3;border-radius:8px;padding:14px 16px;font-size:16px;line-height:1.5}
+ .err{background:#fdecea;border:1px solid #f3b7b0;border-radius:8px;padding:14px 16px;line-height:1.5}
+ .foot{text-align:center;font-size:12px;color:#888;margin:18px 0 30px}
+ .hide{display:none}
+ @media(max-width:620px){.row{flex-direction:column;gap:0}.row>div.n{flex:1}}
+</style>
+</head>
+<body>
+<div class="card">
+ <img class="logo" src="logo.png" alt="Tara Neighbourhood Watch">
+ <div id="busy" class="hide">Sending…</div>
+ <div id="thanks" class="ok hide">Welcome to Tara Neighbourhood Watch! We've received your details and your adoption of the 2026 Constitution. You'll get a welcome email shortly with the next steps, including joining our WhatsApp community and your street group.</div>
+ <div id="bad" class="err hide">This link isn't valid or has expired. Please use the button in your latest email from Tara Neighbourhood Watch, or reply to that email and we'll help.</div>
+ <form id="form" class="hide" novalidate>
+  <h1>Become a member of Tara Neighbourhood Watch</h1>
+  <p class="intro">Membership is free. Fill in your details, read and adopt our 2026 Constitution, and press the button at the bottom. It takes about five minutes.</p>
+
+  <fieldset><legend>Your details</legend>
+   <div class="row">
+    <div class="n"><label for="sal">Title</label><select id="sal"><option value=""></option><option>Mr.</option><option>Mrs.</option><option>Ms.</option><option>Dr.</option><option>Prof.</option></select></div>
+    <div><label for="fn" class="req">First name</label><input id="fn" maxlength="40" autocomplete="given-name"></div>
+    <div><label for="sn">Second name</label><input id="sn" maxlength="40"></div>
+   </div>
+   <label for="ln" class="req">Surname</label><input id="ln" maxlength="80" autocomplete="family-name">
+   <div class="row">
+    <div><label for="idn" class="req">SA ID number (or passport number)</label><input id="idn" maxlength="20"></div>
+    <div><label for="dob">Date of birth</label><input id="dob" type="date"></div>
+   </div>
+   <div class="row">
+    <div><label for="mob" class="req">Mobile (WhatsApp)</label><input id="mob" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="e.g. 082 123 4567"></div>
+    <div><label for="hp">Home phone</label><input id="hp" maxlength="20" inputmode="tel"></div>
+   </div>
+   <div class="row">
+    <div><label for="em" class="req">Email</label><input id="em" type="email" maxlength="100" autocomplete="email"></div>
+    <div><label for="em2">Second email</label><input id="em2" type="email" maxlength="100"></div>
+   </div>
+  </fieldset>
+
+  <fieldset><legend>Your address</legend>
+   <label class="req">House number and street</label>
+   <div class="row">
+    <div class="n"><select id="no" aria-label="House number"></select></div>
+    <div><select id="st" aria-label="Street"><option value="">Choose your street…</option></select></div>
+   </div>
+   <div id="otherbox" class="hide"><input id="noOther" maxlength="10" placeholder="Your house number, e.g. 4A" style="margin-top:8px"></div>
+   <input id="cx" maxlength="80" placeholder="Complex and unit, if any (e.g. Unit 6, Constantia Mews)" style="margin-top:8px">
+   <div class="hint" id="hint"></div>
+   <div class="row">
+    <div><label for="area">Area</label><select id="area"><option>Tara</option><option>Durbanville Central</option><option>Langeberg Village</option><option>Sonstraal Heights</option><option>Durbanville Country Estate</option><option>Eversdale</option></select></div>
+    <div><label for="rel" class="req">You are</label><select id="rel"><option value="">Choose…</option><option value="Primary Contact">The owner, or main contact for the household</option><option value="Tenant">A tenant (renting)</option><option value="Adult Household Member">Another adult in the household</option></select></div>
+   </div>
+  </fieldset>
+
+  <fieldset><legend>Other adults in your household (optional)</legend>
+   <p class="small">Every adult member adopts the Constitution personally. Add the other adults living with you and we'll send each of them their own invitation.</p>
+   <div id="adults"></div>
+   <button type="button" class="sec" id="addAdult">+ Add an adult</button>
+  </fieldset>
+
+  <fieldset><legend>How would you like to help? (optional)</legend>
+   <label class="chk"><input type="checkbox" id="r_mem"><span>Member only, for now</span></label>
+   <label class="chk"><input type="checkbox" id="r_pat"><span>Patroller</span></label>
+   <label class="chk"><input type="checkbox" id="r_cam"><span>Camera monitor</span></label>
+   <label class="chk"><input type="checkbox" id="r_grn"><span>Greenbelt clean-up</span></label>
+   <label class="chk"><input type="checkbox" id="r_vol"><span>Volunteer in another way</span></label>
+   <label class="chk"><input type="checkbox" id="r_fin"><span>I'd like to contribute financially (TNHW is a PBO, so contributions qualify for a Section 18A tax certificate)</span></label>
+   <div id="pledge" class="row hide">
+    <div><label for="amt">Amount (R)</label><input id="amt" inputmode="decimal" maxlength="8" placeholder="e.g. 100"></div>
+    <div><label for="freq">How often</label><select id="freq"><option>Monthly</option><option>Quarterly</option><option>Half Yearly</option><option>Annually</option></select></div>
+   </div>
+   <label for="nt">Anything else we should know</label><textarea id="nt" maxlength="600"></textarea>
+  </fieldset>
+
+  <fieldset><legend>Adopt the 2026 Constitution</legend>
+   <div class="docs">
+    <a href="docs/TNHW-Constitution-2026.pdf" target="_blank" rel="noopener">&#128196; TNHW Constitution 2026 (opens in a new tab)</a>
+    <a href="docs/TNHW-Code-of-Conduct-and-Indemnity-2026.pdf" target="_blank" rel="noopener">&#128196; Code of Conduct and Indemnity (Annexures A and B)</a>
+   </div>
+   <label class="chk"><input type="checkbox" id="acc"><span class="req">I have read the TNHW 2026 Constitution, including the Code of Conduct and Indemnity, and I adopt it as a member of Tara Neighbourhood Watch.</span></label>
+   <label class="chk"><input type="checkbox" id="pop"><span class="req">I agree that TNHW may keep and use my information for membership administration, as explained under POPIA. It is never shared outside TNHW.</span></label>
+   <label for="sig" class="req">Type your full name as your signature</label><input id="sig" maxlength="100">
+  </fieldset>
+  <div class="hint warn" id="msg"></div>
+  <button type="submit" id="go">Join Tara Neighbourhood Watch</button>
+ </form>
+</div>
+<div class="foot">Tara Neighbourhood Watch · DCS 15/18/657 · PBO 930071338 · taranhw.co.za</div>
+<script>
+// Link format: join.html?id=<LeadId>&t=<Join_Token>#k=<apikey>&f=<first>&l=<last>&e=<email>&m=<mobile>&a=<house address>
+// The API key and prefilled details sit in the fragment, so they never reach any server log.
+// Answers go to the CRM function join_api, which checks the lead's Join_Token and makes the lead a member.
+const H=new URLSearchParams(location.hash.slice(1));
+const KEY=H.get("k")||"";
+const API="https://www.zohoapis.com/crm/v7/functions/join_api/actions/execute?auth_type=apikey&zapikey="+encodeURIComponent(KEY);
+const q=new URLSearchParams(location.search), id=q.get("id")||"", t=q.get("t")||"";
+const $=x=>document.getElementById(x);
+// Street -> CRM street group (as used on existing members)
+const GROUP={"Catherine Way":"Catherine Estate","Constantia Road":"Constantia Road","Durbanville Country Estate":"Durbanville Country Estate","Eldorado Road":"Eldorado Road","Emerald Place":"Werda Road","Fairtrees Close":"Fairtrees Park","Fairtrees Road":"Fairtrees Park","Felicia Street":"Felicia Street","Krisant Street":"Krisant Street","Lelani":"Verbena Road","Lynwood Grange":"Lynwood Road","Lynwood Road":"Lynwood Road","Merry Rocks Close":"Merry Rocks Close","Miriam Villas":"Verbena Road","Oudewerf":"Oudewerf Close","Pioneer Road":"Pioneer Road","Roosmaryn Street":"Roosmaryn Street","Sunset Close":"Sunset Close","Tara Road":"Tara Road","Uitsig Road":"Uitsig Road","Verbena Road":"Verbena Road","Werda Road":"Werda Road","Yellowwood Road":"Werda Road"};
+let REG={};
+const norm=s=>s.toLowerCase().replace(/\b(straat|street|st)\b/g,"street").replace(/\b(weg|rd)\b/g,"road").replace(/\s+/g," ").trim();
+function show(el){["busy","thanks","bad","form"].forEach(x=>$(x).classList.add("hide"));$(el).classList.remove("hide");window.scrollTo(0,0);}
+function findStreet(name){const n=norm(name);return Object.keys(REG).find(s=>norm(s)===n)||Object.keys(REG).find(s=>n&&norm(s).split(" ")[0]===n.split(" ")[0])||"";}
+function erfOf(st,no){const r=(REG[st]||[]).find(x=>x[0].toUpperCase()===String(no).toUpperCase());return r?r[1]:"";}
+function fillNumbers(st,want){
+ const sel=$("no");sel.innerHTML="";
+ const o0=document.createElement("option");o0.value="";o0.textContent=st?"No.":"–";sel.appendChild(o0);
+ for(const [no] of (REG[st]||[])){const o=document.createElement("option");o.value=no;o.textContent=no;sel.appendChild(o);}
+ if(st){const o=document.createElement("option");o.value="?";o.textContent="Other";sel.appendChild(o);}
+ if(want){const hit=[...sel.options].find(o=>o.value.toUpperCase()===want.toUpperCase());sel.value=hit?hit.value:"?";if(!hit)$("noOther").value=want;}
+ update();
+}
+function update(){
+ const st=$("st").value,no=$("no").value,h=$("hint");
+ $("otherbox").classList.toggle("hide",no!=="?");
+ h.className="hint";h.textContent="";
+ if(!st||!no)return;
+ if(no==="?"){h.className="hint warn";h.textContent="This number isn't in the City's records for "+st+". Please double-check it; we'll confirm it with you.";return;}
+ h.className="hint good";h.textContent="✔ "+no+" "+st+" is in the City's records.";
+}
+let nAdults=0;
+function addAdult(){
+ if(nAdults>=4)return; nAdults++;
+ const d=document.createElement("div");d.className="adult";
+ d.innerHTML='<div class="row"><div><label>First name</label><input class="af" maxlength="40"></div><div><label>Surname</label><input class="al" maxlength="80"></div></div><div class="row"><div><label>Email</label><input class="ae" type="email" maxlength="100"></div><div><label>Mobile</label><input class="am" maxlength="20" inputmode="tel"></div></div>';
+ $("adults").appendChild(d);
+}
+async function init(){
+ if(!id||!t||!KEY){show("bad");return;}
+ try{REG=await (await fetch("addresses.json",{cache:"no-store"})).json();}catch(e){REG={};}
+ for(const s of Object.keys(REG)){const o=document.createElement("option");o.value=s;o.textContent=s;$("st").appendChild(o);}
+ $("fn").value=H.get("f")||"";$("ln").value=H.get("l")||"";$("em").value=H.get("e")||"";$("mob").value=H.get("m")||"";
+ const a=(H.get("a")||"").trim(),m=a.match(/(\d+[A-Za-z]?)\s+([^,]+)/);
+ let st="",no="";if(m){st=findStreet(m[2]);no=m[1];}
+ $("st").value=st;fillNumbers(st,no);
+ const rest=a.replace(m?m[0]:"","").replace(/^[,\s]+|[,\s]+$/g,"");if(rest)$("cx").value=rest;
+ show("form");
+}
+$("st").addEventListener("change",()=>fillNumbers($("st").value,""));
+$("no").addEventListener("change",update);
+$("addAdult").addEventListener("click",addAdult);
+$("r_fin").addEventListener("change",()=>$("pledge").classList.toggle("hide",!$("r_fin").checked));
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const v=x=>$(x).value.trim(), st=$("st").value, sel=$("no").value, no=sel==="?"?v("noOther"):sel;
+ const miss=[];
+ if(!v("fn"))miss.push("first name"); if(!v("ln"))miss.push("surname"); if(!v("idn"))miss.push("ID or passport number");
+ if(v("mob").replace(/\D/g,"").length<9)miss.push("mobile number"); if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v("em")))miss.push("a valid email");
+ if(!st||!no)miss.push("house number and street"); if(!$("rel").value)miss.push("whether you are the owner, a tenant or another adult");
+ if(!$("acc").checked)miss.push("adopting the Constitution"); if(!$("pop").checked)miss.push("the POPIA consent"); if(v("sig").length<4)miss.push("your typed signature");
+ if(miss.length){$("msg").textContent="Please complete: "+miss.join(", ")+".";return;}
+ $("msg").textContent="";
+ const adults=[...document.querySelectorAll(".adult")].map(d=>({f:d.querySelector(".af").value.trim(),l:d.querySelector(".al").value.trim(),e:d.querySelector(".ae").value.trim(),m:d.querySelector(".am").value.trim()})).filter(x=>x.f||x.l);
+ const j={sal:$("sal").value,fn:v("fn"),sn:v("sn"),ln:v("ln"),idn:v("idn"),dob:v("dob"),mob:v("mob"),hp:v("hp"),em:v("em"),em2:v("em2"),
+  addr:(v("cx")?v("cx")+", ":"")+no+" "+st,no:no,st:st,erf:sel==="?"?"":erfOf(st,no),area:$("area").value,grp:GROUP[st]||"",rel:$("rel").value,
+  roles:{mem:$("r_mem").checked,pat:$("r_pat").checked,cam:$("r_cam").checked,grn:$("r_grn").checked,vol:$("r_vol").checked,fin:$("r_fin").checked},
+  amt:$("r_fin").checked?v("amt").replace(/[^\d.]/g,""):"",freq:$("r_fin").checked?$("freq").value:"",nt:v("nt"),
+  acc:true,pop:true,sig:v("sig"),adults:adults};
+ $("go").disabled=true;show("busy");
+ const u=API+"&id="+encodeURIComponent(id)+"&t="+encodeURIComponent(t)+"&j="+encodeURIComponent(JSON.stringify(j));
+ try{await fetch(u,{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store"});show("thanks");}
+ catch(err){$("go").disabled=false;show("form");$("msg").textContent="Something went wrong while sending. Please try again in a minute, or reply to our email.";}
+});
+init();
+</script>
+</body>
+</html>
