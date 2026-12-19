@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tara Neighbourhood Watch: check your address</title>
+<style>
+ body{margin:0;background:#eef0f3;font-family:Arial,Helvetica,sans-serif;color:#222}
+ .card{max-width:760px;margin:24px auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+ .logo{display:block;margin:0 auto 14px;width:240px;max-width:80%}
+ h1{font-size:22px;text-align:center;margin:6px 0 6px}
+ .intro{text-align:center;color:#555;margin:0 0 20px;line-height:1.45}
+ .cols{display:flex;gap:18px;align-items:stretch}
+ .col{flex:1;border:1px solid #d5d9df;border-radius:8px;padding:14px 16px}
+ .col h2{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:#666;margin:0 0 10px}
+ .cur{background:#f5f7fa}
+ .cur .addr{font-size:18px;font-weight:bold;line-height:1.4;white-space:pre-line}
+ .new{border-color:#1e7e34}
+ label{display:block;font-size:13px;color:#555;margin:10px 0 4px}
+ label:first-of-type{margin-top:0}
+ input{width:100%;box-sizing:border-box;border:1px solid #c9ced6;border-radius:6px;padding:9px 10px;font:inherit}
+ .row{display:flex;gap:10px}.row>div{flex:1}.row>div.n{flex:0 0 90px}
+ .btns{display:flex;gap:12px;margin-top:18px}
+ button{flex:1;border:0;border-radius:8px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
+ #yes{background:#fff;color:#1e7e34;border:2px solid #1e7e34}
+ #fix{background:#1e7e34;color:#fff}
+ button:disabled{opacity:.6}
+ .ok{background:#e8f5ec;border:1px solid #b7dfc3;border-radius:8px;padding:14px 16px;font-size:16px;line-height:1.5}
+ .err{background:#fdecea;border:1px solid #f3b7b0;border-radius:8px;padding:14px 16px;line-height:1.5}
+ .foot{text-align:center;font-size:12px;color:#888;margin:18px 0 30px}
+ .hide{display:none}
+ @media(max-width:620px){.cols,.btns{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="card">
+ <img class="logo" src="logo.png" alt="Tara Neighbourhood Watch">
+ <div id="busy" class="hide">Sending…</div>
+ <div id="thanks" class="ok hide"></div>
+ <div id="bad" class="err hide">This link isn't valid or has expired. Please use the button in your latest email from Tara Neighbourhood Watch, or reply to that email and we'll help.</div>
+ <form id="form" class="hide">
+  <h1>Is this your correct street address?</h1>
+  <p class="intro">We're checking our records against the City of Cape Town's official street addresses.<br>Correct anything that's wrong on the right, then press the button.</p>
+  <div class="cols">
+   <div class="col cur"><h2>What we have</h2><div class="addr" id="cur"></div></div>
+   <div class="col new"><h2>Your correct address</h2>
+    <div class="row">
+     <div class="n"><label for="no">House no.</label><input id="no" inputmode="text" maxlength="10" placeholder="e.g. 4A"></div>
+     <div><label for="st">Street</label><input id="st" list="streets" maxlength="80" placeholder="e.g. Constantia Road"></div>
+    </div>
+    <label for="cx">Complex or estate and unit number (if any)</label>
+    <input id="cx" maxlength="80" placeholder="e.g. Unit 6, Constantia Mews">
+    <label for="nt">Anything else we should know (optional)</label>
+    <input id="nt" maxlength="300" placeholder="">
+   </div>
+  </div>
+  <div class="btns">
+   <button type="button" id="yes">&#10004; What you have is correct</button>
+   <button type="submit" id="fix">Send my correct address</button>
+  </div>
+ </form>
+</div>
+<datalist id="streets">
+ <option>Ash Lane</option><option>Catherine Way</option><option>Constantia Road</option><option>Durbanville Country Estate</option>
+ <option>Eldorado Road</option><option>Emerald Place</option><option>Fairtrees Close</option><option>Fairtrees Road</option>
+ <option>Felicia Street</option><option>Krisant Street</option><option>Lelani</option><option>Lynwood Grange</option>
+ <option>Lynwood Road</option><option>Merry Rocks Close</option><option>Miriam Villas</option><option>Oudewerf</option>
+ <option>Pioneer Road</option><option>Poplar Avenue</option><option>Roosmaryn Street</option><option>Sunset Close</option>
+ <option>Tara Road</option><option>Uitsig Road</option><option>Verbena Road</option><option>Villagio</option>
+ <option>Werda Road</option><option>Wild Olive Road</option><option>Yellowwood Road</option>
+</datalist>
+<div class="foot">Tara Neighbourhood Watch · DCS 15/18/657 · PBO 930071338 · taranhw.co.za</div>
+<script>
+// Link format: address.html?id=<ContactId>&t=<Address_Check_Token>#k=<apikey>&a=<current address>
+// The API key and the address sit in the fragment, so they never reach any server log.
+const H=new URLSearchParams(location.hash.slice(1));
+const KEY=H.get("k")||"", CUR=(H.get("a")||"").trim();
+const API="https://www.zohoapis.com/crm/v7/functions/address_checkin_api/actions/execute?auth_type=apikey&zapikey="+encodeURIComponent(KEY);
+const q=new URLSearchParams(location.search), id=q.get("id")||"", t=q.get("t")||"";
+const $=x=>document.getElementById(x);
+function show(el){["busy","thanks","bad","form"].forEach(x=>$(x).classList.add("hide"));$(el).classList.remove("hide");}
+async function send(code,details){
+ const u=API+"&id="+encodeURIComponent(id)+"&t="+encodeURIComponent(t)+"&r="+encodeURIComponent(code)+"&d="+encodeURIComponent(details||"");
+ try{await fetch(u,{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store"});return true;}catch(e){return false;}
+}
+async function finish(code,details,msg){
+ show("busy");
+ if(await send(code,details)){$("thanks").textContent=msg;show("thanks");}
+ else{$("bad").textContent="Something went wrong while sending. Please try again in a minute, or reply to our email.";show("bad");}
+}
+if(!id||!t||!KEY){show("bad");}
+else{
+ $("cur").textContent=CUR?CUR.replace(/,\s*/g,"\n"):"(no street address on record)";
+ // Prefill the right-hand side from the current address: "<no> <street>" or "<unit>, <no> <street>"
+ const parts=CUR.split(",").map(s=>s.trim()).filter(Boolean);
+ let main=null,rest=[];
+ for(const p of parts){const m=p.match(/^(\d+[A-Za-z]?\d*)\s+(.+)$/);if(m&&!main&&!/villas|mews|park|estate|cottage/i.test(m[2]))main=m;else rest.push(p);}
+ if(!main&&parts.length){const m=parts[0].match(/^(\d+[A-Za-z]?\d*)\s+(.+)$/);if(m){main=m;rest=parts.slice(1);}}
+ if(main){$("no").value=main[1];$("st").value=main[2];}
+ $("cx").value=rest.join(", ");
+ show("form");
+}
+$("yes").addEventListener("click",()=>{$("yes").disabled=$("fix").disabled=true;
+ finish("yes","Confirmed address on correction form: "+CUR,"Thank you. We've confirmed your address and there's nothing else to do.");});
+$("form").addEventListener("submit",e=>{e.preventDefault();
+ const no=$("no").value.trim(),st=$("st").value.trim(),cx=$("cx").value.trim(),nt=$("nt").value.trim();
+ if(!no||!st){alert("Please fill in your house number and street.");return;}
+ const fresh=(cx?cx+", ":"")+no+" "+st;
+ $("yes").disabled=$("fix").disabled=true;
+ finish("correct","New address: "+fresh+" | Was: "+CUR+(nt?" | Note: "+nt:""),"Thank you. We've received your correct address and will update our records.");});
+</script>
+</body>
+</html>
