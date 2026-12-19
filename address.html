@@ -15,10 +15,14 @@
  .col{flex:1;border:1px solid #d5d9df;border-radius:8px;padding:14px 16px}
  .col h2{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:#666;margin:0 0 10px}
  .cur{background:#f5f7fa}
- .cur .addr{font-size:18px;font-weight:bold;line-height:1.4;white-space:pre-line}
+ .cur input{background:#eef1f5;color:#333;font-weight:bold;border-color:#dde2e8}
+ select{width:100%;box-sizing:border-box;border:1px solid #c9ced6;border-radius:6px;padding:9px 8px;font:inherit;background:#fff}
+ .hint{font-size:13px;margin-top:10px;min-height:18px;line-height:1.4}
+ .hint.good{color:#1e7e34}.hint.warn{color:#b45309}
+ .spacer{height:58px}
  .new{border-color:#1e7e34}
  label{display:block;font-size:13px;color:#555;margin:10px 0 4px}
- label:first-of-type{margin-top:0}
+ h2+label{margin-top:0}
  input{width:100%;box-sizing:border-box;border:1px solid #c9ced6;border-radius:6px;padding:9px 10px;font:inherit}
  .row{display:flex;gap:10px}.row>div{flex:1}.row>div.n{flex:0 0 90px}
  .btns{display:flex;gap:12px;margin-top:18px}
@@ -41,18 +45,31 @@
  <div id="bad" class="err hide">This link isn't valid or has expired. Please use the button in your latest email from Tara Neighbourhood Watch, or reply to that email and we'll help.</div>
  <form id="form" class="hide">
   <h1>Is this your correct street address?</h1>
-  <p class="intro">We're checking our records against the City of Cape Town's official street addresses.<br>Correct anything that's wrong on the right, then press the button.</p>
+  <p class="intro">We're checking our records against the City of Cape Town's official street addresses.<br>Pick your house number and street on the right (they come from the City's records), then press the button.</p>
   <div class="cols">
-   <div class="col cur"><h2>What we have</h2><div class="addr" id="cur"></div></div>
+   <div class="col cur"><h2>What we have</h2>
+    <label>Flat / House No. / Building / Apartment Name</label><input id="cf" readonly tabindex="-1" style="height:42px">
+    <input id="ccx" readonly tabindex="-1" style="margin-top:8px" placeholder="(no complex or unit)">
+    <label>Street Address (area)</label><input id="cs" readonly tabindex="-1">
+    <div class="row"><div><label>City</label><input id="cc" readonly tabindex="-1"></div><div class="n"><label>Postal Code</label><input id="cz" readonly tabindex="-1"></div></div>
+    <label>State / Province</label><input id="cp" readonly tabindex="-1">
+    <div class="hint" id="chint"></div>
+   </div>
    <div class="col new"><h2>Your correct address</h2>
+    <label>Flat / House No. / Building / Apartment Name</label>
     <div class="row">
-     <div class="n"><label for="no">House no.</label><input id="no" inputmode="text" maxlength="10" placeholder="e.g. 4A"></div>
-     <div><label for="st">Street</label><input id="st" list="streets" maxlength="80" placeholder="e.g. Constantia Road"></div>
+     <div class="n"><select id="no" aria-label="House number"></select></div>
+     <div><select id="st" aria-label="Street"><option value="">Choose your street…</option></select></div>
     </div>
-    <label for="cx">Complex or estate and unit number (if any)</label>
-    <input id="cx" maxlength="80" placeholder="e.g. Unit 6, Constantia Mews">
+    <div id="otherbox" class="hide"><input id="noOther" maxlength="10" placeholder="Your house number, e.g. 4A" style="margin-top:8px"></div>
+    <input id="cx" maxlength="80" placeholder="Complex and unit, if any (e.g. Unit 6, Constantia Mews)" style="margin-top:8px">
+    <label for="area">Street Address (area)</label>
+    <select id="area"><option value="">Choose…</option><option>Tara</option><option>Durbanville Central</option><option>Langeberg Village</option><option>Sonstraal Heights</option><option>Durbanville Country Estate</option><option>Eversdale</option></select>
+    <div class="row"><div><label for="city">City</label><input id="city" maxlength="40"></div><div class="n"><label for="zip">Postal Code</label><input id="zip" maxlength="4" inputmode="numeric"></div></div>
+    <label for="prov">State / Province</label><input id="prov" maxlength="40">
     <label for="nt">Anything else we should know (optional)</label>
-    <input id="nt" maxlength="300" placeholder="">
+    <input id="nt" maxlength="300">
+    <div class="hint" id="hint"></div>
    </div>
   </div>
   <div class="btns">
@@ -61,24 +78,19 @@
   </div>
  </form>
 </div>
-<datalist id="streets">
- <option>Ash Lane</option><option>Catherine Way</option><option>Constantia Road</option><option>Durbanville Country Estate</option>
- <option>Eldorado Road</option><option>Emerald Place</option><option>Fairtrees Close</option><option>Fairtrees Road</option>
- <option>Felicia Street</option><option>Krisant Street</option><option>Lelani</option><option>Lynwood Grange</option>
- <option>Lynwood Road</option><option>Merry Rocks Close</option><option>Miriam Villas</option><option>Oudewerf</option>
- <option>Pioneer Road</option><option>Poplar Avenue</option><option>Roosmaryn Street</option><option>Sunset Close</option>
- <option>Tara Road</option><option>Uitsig Road</option><option>Verbena Road</option><option>Villagio</option>
- <option>Werda Road</option><option>Wild Olive Road</option><option>Yellowwood Road</option>
-</datalist>
 <div class="foot">Tara Neighbourhood Watch · DCS 15/18/657 · PBO 930071338 · taranhw.co.za</div>
 <script>
-// Link format: address.html?id=<ContactId>&t=<Address_Check_Token>#k=<apikey>&a=<current address>
+// Link format: address.html?id=<ContactId>&t=<Address_Check_Token>#k=<apikey>&f=<Flat/House/Building>&s=<Street Address (area)>&c=<City>&p=<Province>&z=<Postal code>
 // The API key and the address sit in the fragment, so they never reach any server log.
+// addresses.json: residential addresses in the TNHW Property Register (City of Cape Town data), street -> [[house no, erf]].
 const H=new URLSearchParams(location.hash.slice(1));
-const KEY=H.get("k")||"", CUR=(H.get("a")||"").trim();
+const KEY=H.get("k")||"", F=(H.get("f")||H.get("a")||"").trim(), S=(H.get("s")||"").trim(), C=(H.get("c")||"Durbanville").trim(), P=(H.get("p")||"Western Cape").trim(), Z=(H.get("z")||"7550").trim();
+const CUR=[F,S,C,P,Z].filter(Boolean).join(", ");
 const API="https://www.zohoapis.com/crm/v7/functions/address_checkin_api/actions/execute?auth_type=apikey&zapikey="+encodeURIComponent(KEY);
 const q=new URLSearchParams(location.search), id=q.get("id")||"", t=q.get("t")||"";
 const $=x=>document.getElementById(x);
+let REG={};
+const norm=s=>s.toLowerCase().replace(/\b(straat|street|st)\b/g,"street").replace(/\b(weg|rd)\b/g,"road").replace(/\s+/g," ").trim();
 function show(el){["busy","thanks","bad","form"].forEach(x=>$(x).classList.add("hide"));$(el).classList.remove("hide");}
 async function send(code,details){
  const u=API+"&id="+encodeURIComponent(id)+"&t="+encodeURIComponent(t)+"&r="+encodeURIComponent(code)+"&d="+encodeURIComponent(details||"");
@@ -89,26 +101,58 @@ async function finish(code,details,msg){
  if(await send(code,details)){$("thanks").textContent=msg;show("thanks");}
  else{$("bad").textContent="Something went wrong while sending. Please try again in a minute, or reply to our email.";show("bad");}
 }
-if(!id||!t||!KEY){show("bad");}
-else{
- $("cur").textContent=CUR?CUR.replace(/,\s*/g,"\n"):"(no street address on record)";
- // Prefill the right-hand side from the current address: "<no> <street>" or "<unit>, <no> <street>"
- const parts=CUR.split(",").map(s=>s.trim()).filter(Boolean);
- let main=null,rest=[];
- for(const p of parts){const m=p.match(/^(\d+[A-Za-z]?\d*)\s+(.+)$/);if(m&&!main&&!/villas|mews|park|estate|cottage/i.test(m[2]))main=m;else rest.push(p);}
+function findStreet(name){const n=norm(name);return Object.keys(REG).find(s=>norm(s)===n)||Object.keys(REG).find(s=>n&&norm(s).split(" ")[0]===n.split(" ")[0])||"";}
+function erfOf(st,no){const r=(REG[st]||[]).find(x=>x[0].toUpperCase()===String(no).toUpperCase());return r?r[1]:"";}
+function fillNumbers(st,want){
+ const sel=$("no");sel.innerHTML="";
+ const o0=document.createElement("option");o0.value="";o0.textContent=st?"No.":"–";sel.appendChild(o0);
+ for(const [no] of (REG[st]||[])){const o=document.createElement("option");o.value=no;o.textContent=no;sel.appendChild(o);}
+ if(st){const o=document.createElement("option");o.value="?";o.textContent="Other";sel.appendChild(o);}
+ if(want){const hit=[...sel.options].find(o=>o.value.toUpperCase()===want.toUpperCase());sel.value=hit?hit.value:"?";if(!hit)$("noOther").value=want;}
+ update();
+}
+function update(){
+ const st=$("st").value,no=$("no").value,h=$("hint");
+ $("otherbox").classList.toggle("hide",no!=="?");
+ h.className="hint";h.textContent="";
+ if(!st||!no)return;
+ if(no==="?"){h.className="hint warn";h.textContent="This number isn't in the City's records for "+st+". Please double-check it; we'll confirm it with you.";return;}
+ const e=erfOf(st,no);h.className="hint good";h.textContent="✔ "+no+" "+st+" is in the City's records (erf "+e.replace("/"," or ")+")."+(e.includes("/")?" Two properties share this number: if you live in a complex, please add it above.":"");
+}
+function parseCur(){
+ const parts=F.split(",").map(s=>s.trim()).filter(Boolean);let main=null,rest=[];
+ for(const p of parts){const m=p.match(/^(\d+[A-Za-z]?\d*)\s+(.+)$/);if(m&&!main&&findStreet(m[2]))main=m;else rest.push(p);}
  if(!main&&parts.length){const m=parts[0].match(/^(\d+[A-Za-z]?\d*)\s+(.+)$/);if(m){main=m;rest=parts.slice(1);}}
- if(main){$("no").value=main[1];$("st").value=main[2];}
- $("cx").value=rest.join(", ");
+ return {no:main?main[1]:"",st:main?main[2]:"",cx:rest.join(", ")};
+}
+async function init(){
+ if(!id||!t||!KEY){show("bad");return;}
+ try{REG=await (await fetch("addresses.json",{cache:"no-store"})).json();}catch(e){REG={};}
+ for(const s of Object.keys(REG)){const o=document.createElement("option");o.value=s;o.textContent=s;$("st").appendChild(o);}
+ const c=parseCur();
+ $("cf").value=c.no?c.no+" "+c.st:(F||"(no address on record)");$("ccx").value=c.cx;$("cs").value=S;$("cc").value=C;$("cp").value=P;$("cz").value=Z;
+ $("city").value=C;$("prov").value=P;$("zip").value=Z;
+ const ao=[...$("area").options].find(o=>o.value&&o.value.toLowerCase()===S.toLowerCase());$("area").value=ao?ao.value:"";
+ const st=findStreet(c.st);
+ if(c.no&&st&&erfOf(st,c.no)){$("chint").className="hint good";$("chint").textContent="✔ In the City's records (erf "+erfOf(st,c.no).replace("/"," or ")+").";}
+ else if(c.no){$("chint").className="hint warn";$("chint").textContent="We couldn't find this exact address in the City's records.";}
+ $("st").value=st;fillNumbers(st,c.no);$("cx").value=c.cx;
  show("form");
 }
+$("st").addEventListener("change",()=>fillNumbers($("st").value,""));
+$("no").addEventListener("change",update);
 $("yes").addEventListener("click",()=>{$("yes").disabled=$("fix").disabled=true;
  finish("yes","Confirmed address on correction form: "+CUR,"Thank you. We've confirmed your address and there's nothing else to do.");});
 $("form").addEventListener("submit",e=>{e.preventDefault();
- const no=$("no").value.trim(),st=$("st").value.trim(),cx=$("cx").value.trim(),nt=$("nt").value.trim();
- if(!no||!st){alert("Please fill in your house number and street.");return;}
- const fresh=(cx?cx+", ":"")+no+" "+st;
+ const st=$("st").value,sel=$("no").value,cx=$("cx").value.trim(),nt=$("nt").value.trim();
+ const no=sel==="?"?$("noOther").value.trim():sel;
+ if(!st||!no){alert("Please choose your street and house number.");return;}
+ const erf=sel==="?"?"":erfOf(st,no);
+ const area=$("area").value,city=$("city").value.trim(),prov=$("prov").value.trim(),zip=$("zip").value.trim();
+ const fresh=(cx?cx+", ":"")+no+" "+st+" / "+(area||"-")+" / "+city+" / "+prov+" / "+zip;
  $("yes").disabled=$("fix").disabled=true;
- finish("correct","New address: "+fresh+" | Was: "+CUR+(nt?" | Note: "+nt:""),"Thank you. We've received your correct address and will update our records.");});
+ finish("correct","New address: "+fresh+" | "+(erf?"Erf "+erf:"NOT IN PROPERTY REGISTER")+" | Was: "+CUR+(nt?" | Note: "+nt:""),"Thank you. We've received your correct address and will update our records.");});
+init();
 </script>
 </body>
 </html>
