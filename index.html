@@ -54,7 +54,7 @@ const MSG={yes:"Thank you. We've confirmed that you still live at the address in
 function show(el){["busy","thanks","bad","form"].forEach(x=>$(x).classList.add("hide"));$(el).classList.remove("hide");}
 async function send(code,details){
  const u=API+"&id="+encodeURIComponent(id)+"&t="+encodeURIComponent(t)+"&r="+encodeURIComponent(code)+"&d="+encodeURIComponent(details||"");
- try{const j=await (await fetch(u)).json(); return j&&j.details&&j.details.output;}catch(e){return "error";}
+ try{await fetch(u,{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store"}); return "ok";}catch(e){return "error";}
 }
 async function finish(code,details){
  show("busy"); const out=await send(code,details);
