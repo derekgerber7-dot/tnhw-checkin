@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tara Neighbourhood Watch: confirm new details</title>
+<style>
+ body{margin:0;background:#eef0f3;font-family:Arial,Helvetica,sans-serif;color:#222}
+ .card{max-width:520px;margin:24px auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08);text-align:center;line-height:1.5}
+ .logo{display:block;margin:0 auto 14px;width:240px;max-width:80%}
+ h1{font-size:22px;margin:6px 0}
+ button{width:100%;background:#1e7e34;color:#fff;border:0;border-radius:8px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+ button:disabled{opacity:.6}
+ .foot{text-align:center;font-size:12px;color:#666;margin:18px 12px 30px}
+ .hide{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+ <img class="logo" src="logo.png" alt="Tara Neighbourhood Watch">
+ <div id="ask"><h1>Confirm the new details</h1><p>Press the button to apply the changes listed in the email. If you didn't ask for them, just close this page.</p><button id="go">Yes, update the details</button></div>
+ <div id="done" class="hide" role="status"><h1>Thank you</h1><p>Your confirmation has been sent. A new address is checked by the Watch before it's changed. Links work once and expire after 14 days.</p></div>
+ <div id="bad" class="hide" role="alert"><h1>That didn't work</h1><p id="why">This link isn't complete. Please use the button in the email, or reply to that email and we'll help.</p></div>
+</div>
+<div class="foot">Tara Neighbourhood Watch · DCS 15/18/657 · PBO 930071338 · taranhw.co.za</div>
+<script>
+// Link format: confirm.html?c=<Address Check-in id>&t=<Address_Check_Token>#k=<apikey>, built by the CRM function
+// process_details_update. A button press is needed, so mail scanners that open links don't confirm anything.
+const q=new URLSearchParams(location.search),c=q.get("c")||"",t=q.get("t")||"",k=new URLSearchParams(location.hash.slice(1)).get("k")||"";
+const show=x=>["ask","done","bad"].forEach(y=>document.getElementById(y).classList.toggle("hide",x!==y));
+if(!c||!t||!k)show("bad");
+document.getElementById("go").addEventListener("click",async e=>{
+ e.target.disabled=true;
+ try{
+  // no-cors: Zoho rejects function calls that carry an Origin header, so the answer can't be read here.
+  await fetch("https://www.zohoapis.com/crm/v7/functions/details_update_confirm/actions/execute?auth_type=apikey&zapikey="+encodeURIComponent(k)+"&c="+encodeURIComponent(c)+"&t="+encodeURIComponent(t),{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store"});
+  show("done");
+ }catch(err){document.getElementById("why").textContent="We couldn't reach our system. Please try the button in the email again in a minute.";show("bad");}
+});
+</script>
+</body>
+</html>

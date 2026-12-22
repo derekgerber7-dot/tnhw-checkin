@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tara Neighbourhood Watch: update my details</title>
+<style>
+ body{margin:0;background:#eef0f3;font-family:Arial,Helvetica,sans-serif;color:#222}
+ .card{max-width:640px;margin:24px auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+ .logo{display:block;margin:0 auto 14px;width:240px;max-width:80%}
+ h1{font-size:22px;text-align:center;margin:6px 0 6px}
+ .intro{text-align:center;color:#555;margin:0 0 18px;line-height:1.45}
+ fieldset{border:1px solid #d5d9df;border-radius:8px;padding:12px 16px 16px;margin:0 0 16px;min-width:0}
+ legend{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#555;font-weight:bold;padding:0 6px}
+ label{display:block;font-size:14px;color:#444;margin:12px 0 4px}
+ input,select,textarea{width:100%;box-sizing:border-box;border:1px solid #c9ced6;border-radius:6px;padding:10px;font:inherit;font-size:16px;background:#fff}
+ textarea{min-height:64px}
+ .row{display:flex;gap:10px}.row>div{flex:1;min-width:0}.row>div.n{flex:0 0 110px}
+ .req::after{content:" *";color:#b42318}
+ .small{font-size:13px;color:#666;line-height:1.45;margin:6px 0 0}
+ .msg{color:#b42318;font-size:14px;line-height:1.4;margin:0 0 10px}
+ button{width:100%;background:#1e7e34;color:#fff;border:0;border-radius:8px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
+ button:disabled{opacity:.6}
+ .ok{background:#e8f5ec;border:1px solid #b7dfc3;border-radius:8px;padding:14px 16px;font-size:16px;line-height:1.5}
+ .foot{text-align:center;font-size:12px;color:#666;margin:18px 12px 30px}
+ .hp{position:absolute;left:-9999px}
+ .hide{display:none}
+ @media(max-width:520px){.card{margin:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="card">
+ <img class="logo" src="logo.png" alt="Tara Neighbourhood Watch">
+ <div id="thanks" class="ok hide" role="status"><b>Thank you, we've received your request.</b><br><br>If we have an email address for you, we've sent a message there. Press the button in it to confirm the change (check your junk folder too). If we don't, someone from the Watch will phone or WhatsApp you on the number we already have.<br><br>Your details stay as they are until the change is confirmed.</div>
+ <form id="form" novalidate>
+  <h1>Update my details</h1>
+  <p class="intro">For members of Tara Neighbourhood Watch. Tell us who you are, then fill in only what has changed.</p>
+  <fieldset><legend>Who you are</legend>
+   <div class="row">
+    <div><label for="fn" class="req">First name</label><input id="fn" maxlength="40" autocomplete="given-name"></div>
+    <div><label for="ln" class="req">Surname</label><input id="ln" maxlength="70" autocomplete="family-name"></div>
+   </div>
+   <label for="known" class="req">Email or mobile number we have for you now</label>
+   <input id="known" maxlength="100" autocapitalize="off" aria-describedby="knownhelp">
+   <p class="small" id="knownhelp">We use this to find your record. If you aren't sure, give the one you've used the longest.</p>
+   <div class="row">
+    <div class="n"><label for="no" class="req">House no.</label><input id="no" maxlength="20"></div>
+    <div><label for="st" class="req">Street or complex</label><input id="st" maxlength="100" list="streets" autocomplete="off"><datalist id="streets"></datalist></div>
+   </div>
+  </fieldset>
+  <fieldset><legend>What has changed</legend>
+   <p class="small">Leave anything that is still the same empty.</p>
+   <label for="em">New email</label><input id="em" type="email" maxlength="100" autocapitalize="off">
+   <label for="em2">New second email</label><input id="em2" type="email" maxlength="100" autocapitalize="off">
+   <div class="row">
+    <div><label for="mob">New mobile</label><input id="mob" type="tel" maxlength="20" placeholder="082 123 4567"></div>
+    <div><label for="hp">New home phone</label><input id="hp" type="tel" maxlength="20"></div>
+   </div>
+   <label for="ad">New address</label><input id="ad" maxlength="200" placeholder="House number, street, complex, suburb">
+   <label for="nt">Anything else we should know</label><textarea id="nt" maxlength="800"></textarea>
+   <p class="small">Please don't put ID numbers or bank details here.</p>
+  </fieldset>
+  <div class="hp" aria-hidden="true"><label for="web">Leave empty</label><input id="web" tabindex="-1" autocomplete="off"></div>
+  <p class="msg" id="msg" role="alert"></p>
+  <button type="submit" id="go">Send my changes</button>
+  <p class="small">We use your information for membership administration only, under POPIA, and never share it outside TNHW.</p>
+ </form>
+</div>
+<div class="foot">Tara Neighbourhood Watch · DCS 15/18/657 · PBO 930071338 · taranhw.co.za</div>
+<script>
+// Public page: one link and QR code for everyone, so it shows nothing we hold and carries no API key.
+// It posts to the CRM webform "Update my details" (module Address Check-ins). The CRM function
+// process_details_update then emails the address already on file; confirm.html applies the change.
+// The values below are the webform's own public form ids, the same as in any embedded Zoho form.
+const FORM={xnQsjsdp:"c87f3efac53814ee4557847fbfb7691c7ab836be7b0b0a61310ac0955eb6181b",zc_gad:"",xmIwtLD:"f5a18d3256aa0c00029fce10e30d95cb95fed443c39aaf7ca945642c821d435b256df58f9fdcd17ebb23ad72d43cbfb0",actionType:"Q3VzdG9tTW9kdWxlOA==",returnURL:"null",aG9uZXlwb3Q:"",wFaTrisJS:"true"};
+const $=x=>document.getElementById(x), v=x=>$(x).value.trim();
+const isEmail=s=>/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(s), digits=s=>s.replace(/\D/g,"").length;
+fetch("addresses.json").then(r=>r.json()).then(a=>{for(const s of Object.keys(a)){const o=document.createElement("option");o.value=s;$("streets").appendChild(o);}}).catch(()=>{});
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const bad=[];
+ if(!v("fn"))bad.push("your first name");
+ if(!v("ln"))bad.push("your surname");
+ if(!isEmail(v("known"))&&digits(v("known"))<9)bad.push("the email or mobile number we have for you now");
+ if(!v("no")||!v("st"))bad.push("your house number and street");
+ for(const [f,n] of [["em","new email"],["em2","new second email"]])if(v(f)&&!isEmail(v(f)))bad.push("a valid "+n);
+ for(const [f,n] of [["mob","new mobile number"],["hp","new home phone number"]])if(v(f)&&digits(v(f))<9)bad.push("a full "+n);
+ if(bad.length){$("msg").textContent="Please give us "+bad.join(", ")+".";return;}
+ if(!["em","em2","mob","hp","ad","nt"].some(v)){$("msg").textContent="Please fill in at least one thing that has changed.";return;}
+ $("msg").textContent="";
+ if($("web").value){$("form").classList.add("hide");$("thanks").classList.remove("hide");return;}
+ const b=new FormData();
+ for(const [k,x] of Object.entries({...FORM,NAME:v("fn")+" "+v("ln"),COBJ8CF8:v("known"),COBJ8CF6:v("no")+" "+v("st"),Email:v("em"),"Secondary Email":v("em2"),COBJ8CF7:v("mob"),COBJ8CF10:v("hp"),COBJ8CF9:v("ad"),COBJ8CF3:v("nt"),COBJ8CF2:"Details Update"}))b.append(k,x);
+ $("go").disabled=true;$("go").textContent="Sending…";
+ let ok=false;
+ try{const r=await fetch("https://crm.zoho.com/crm/WebForm",{method:"POST",body:b,cache:"no-cache"});const d=await r.json();ok=r.ok&&d.actionsubmit==="Splash Message"&&d.invalidCaptcha!=="true";}catch(err){}
+ if(ok){$("form").classList.add("hide");$("thanks").classList.remove("hide");window.scrollTo(0,0);}
+ else{$("go").disabled=false;$("go").textContent="Send my changes";$("msg").textContent="Something went wrong and your changes were not sent. Please try again in a minute, or email finance@taranhw.co.za.";}
+});
+</script>
+</body>
+</html>
