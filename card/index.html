@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TNHW Card">
+<title>TNHW Card</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="card.js"></script>
+</head>
+<body>
+<main id="card" class="card" hidden>
+ <img class="logo" src="../logo.png" alt="Tara Neighbourhood Watch" width="1024" height="224">
+ <div class="rule"></div>
+ <p class="l">Member</p><p class="name" id="name"></p>
+ <div class="two"><div><p class="l">Member no.</p><p class="v" id="no"></p></div><div><p class="l">Valid until</p><p class="v" id="until"></p></div></div>
+ <canvas id="qr" role="img" aria-label="QR code for the store to scan"></canvas>
+ <p class="small c">Scan to check this card</p>
+ <p class="small c" id="tick"></p>
+ <p class="foot c">For member discounts only. It isn't an ID or a patrol permit.</p>
+</main>
+<main id="msg" class="card result">
+ <img class="logo" src="../logo.png" alt="Tara Neighbourhood Watch" width="1024" height="224">
+ <h1 id="title">Opening your card</h1><p id="text"></p>
+</main>
+<details id="help" hidden>
+ <summary>Put this card on your home screen</summary>
+ <p><b>iPhone:</b> open this page in Safari, tap the Share button (a square with an arrow), then "Add to Home Screen".</p>
+ <p><b>Android:</b> open this page in Chrome, tap the three dots, then "Add to Home screen".</p>
+ <p>This card is personal. Please don't forward the link.</p>
+</details>
+</body>
+</html>
