@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Tara Neighbourhood Watch: cancel debit order</title>
+<style>
+ body{margin:0;background:#eef0f3;font-family:Arial,Helvetica,sans-serif;color:#222}
+ .card{max-width:720px;margin:14px auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+ .logo{display:block;margin:0 auto 14px;width:240px;max-width:80%}
+ h1{font-size:22px;text-align:center;margin:6px 0 6px}
+ .intro{text-align:center;color:#555;margin:0 0 18px;line-height:1.45}
+ fieldset{border:1px solid #d5d9df;border-radius:8px;padding:12px 16px 16px;margin:0 0 16px}
+ legend{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#555;font-weight:bold;padding:0 6px}
+ label{display:block;font-size:13px;color:#555;margin:10px 0 4px}
+ input,select{width:100%;box-sizing:border-box;border:1px solid #c9ced6;border-radius:6px;padding:9px 10px;font:inherit;background:#fff}
+ input[readonly]{background:#f5f7fa;color:#444}
+ .row{display:flex;gap:10px}.row>div{flex:1}
+ .req::after{content:" *";color:#b42318}
+ .chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;color:#222;line-height:1.4}
+ .chk input{width:18px;height:18px;margin-top:1px;flex:0 0 18px;accent-color:#1e7e34}
+ .hint{font-size:13px;margin-top:6px;line-height:1.4}.good{color:#1e7e34}
+ .small{font-size:12px;color:#666;line-height:1.45}
+ .terms{border:1px solid #d5d9df;border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.5;color:#333;background:#fafbfc}
+ .terms b{display:block;margin-top:8px}
+ .lock{background:#eef6ff;border:1px solid #c7dcf5;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;color:#1e3a5f;margin:0 0 16px}
+ .hint.warn{color:#b45309}.hide{display:none}
+ .ok{background:#e8f5ec;border:1px solid #b7dfc3;border-radius:8px;padding:14px 16px;font-size:16px;line-height:1.5}
+ .err{background:#fdecea;border:1px solid #f3b7b0;border-radius:8px;padding:14px 16px;line-height:1.5}
+ button:disabled{opacity:.6}
+ button{width:100%;background:#1e7e34;color:#fff;border:0;border-radius:8px;padding:14px;font-size:16px;font-weight:bold}
+ .foot{text-align:center;font-size:12px;color:#888;margin:18px 0 30px}
+ @media(max-width:620px){.row{flex-direction:column;gap:0}}
+</style>
+</head><body>
+<div class="card">
+ <img class="logo" src="logo.png" alt="Tara Neighbourhood Watch">
+ <div id="busy" class="hide">Sending…</div>
+ <div id="thanks" class="ok hide">Your cancellation has been received. You'll get a confirmation email shortly, and we have told our collection agent, Fast Forward Finance. Thank you for your support of Tara Neighbourhood Watch.</div>
+ <div id="bad" class="err hide">This link isn't valid or has expired. Please email finance@taranhw.co.za and we'll help.</div>
+ <form id="form" class="hide" novalidate autocomplete="off">
+ <h1>Cancel your debit order</h1>
+ <p class="intro">We're sorry to see your monthly contribution go. You remain a member of Tara Neighbourhood Watch; membership is free.</p>
+ <fieldset><legend>Your details</legend>
+  <label for="nm">Name</label><input id="nm" readonly>
+  <label for="em">Email</label><input id="em" readonly>
+ </fieldset>
+ <fieldset><legend>Cancellation</legend>
+  <div class="terms">As set out in section C of your debit order mandate, you may cancel at any time with written notice equal to one payment period (one month). Your last collection will be no later than <b id="lastTxt"></b>, and no further collections will be made after that. Cancelling doesn't entitle you to a refund of amounts already collected, unless they were collected in error or above the agreed amount.</div>
+  <label for="why">Reason (optional, it helps us)</label>
+  <select id="why"><option value="">Choose…</option><option>Moving away</option><option>Paying by EFT instead</option><option>Changing my bank account (I'll sign a new mandate)</option><option>Changing the amount (I'll sign a new mandate)</option><option>Financial reasons</option><option>Other</option></select>
+  <label for="nt">Anything else we should know</label><input id="nt" maxlength="300">
+  <label class="chk"><input type="checkbox" id="ok"><span class="req">I want to cancel my debit order to Tara Neighbourhood Watch.</span></label>
+  <label for="sig" class="req">Type your full name to confirm</label><input id="sig" maxlength="120">
+ </fieldset>
+ <div class="hint warn" id="msg"></div>
+ <button type="submit" id="go" style="background:#b42318">Cancel my debit order</button>
+ </form>
+</div>
+<div class="foot">Tara Neighbourhood Watch · DCS 15/18/657 · PBO 930071338 · taranhw.co.za</div>
+<script>
+// Link format: cancel.html?id=<ContactId>&t=<Address_Check_Token>#k=<apikey>&n=<name>&e=<email>
+// Answers go to the CRM function debit_cancel_api (no-cors GET; Zoho rejects requests with an Origin header).
+const H=new URLSearchParams(location.hash.slice(1)), KEY=H.get("k")||"";
+const API="https://www.zohoapis.com/crm/v7/functions/debit_cancel_api/actions/execute?auth_type=apikey&zapikey="+encodeURIComponent(KEY);
+const q=new URLSearchParams(location.search), id=q.get("id")||"", t=q.get("t")||"";
+const $=x=>document.getElementById(x);
+function show(el){["busy","thanks","bad","form"].forEach(x=>$(x).classList.add("hide"));$(el).classList.remove("hide");window.scrollTo(0,0);}
+function init(){
+ if(!id||!t||!KEY){show("bad");return;}
+ $("nm").value=H.get("n")||"";$("em").value=H.get("e")||"";
+ const d=new Date();d.setMonth(d.getMonth()+1);
+ $("lastTxt").textContent=d.toLocaleDateString("en-ZA",{day:"numeric",month:"long",year:"numeric"});
+ show("form");
+}
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!$("ok").checked||$("sig").value.trim().length<4){$("msg").textContent="Please tick the box and type your full name to confirm.";return;}
+ $("msg").textContent="";$("go").disabled=true;show("busy");
+ const j={ok:true,why:$("why").value,nt:$("nt").value.trim(),sig:$("sig").value.trim()};
+ try{await fetch(API+"&id="+encodeURIComponent(id)+"&t="+encodeURIComponent(t)+"&j="+encodeURIComponent(JSON.stringify(j)),{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store"});show("thanks");}
+ catch(err){$("go").disabled=false;show("form");$("msg").textContent="Something went wrong while sending. Please try again in a minute, or email finance@taranhw.co.za.";}
+});
+init();
+</script>
+</body></html>
