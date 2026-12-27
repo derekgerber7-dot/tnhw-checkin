@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { readQrToken, parseAddToken, addTokenOk, totpKey, totpOk } from "./codes.js";
+import { parseQrToken, qrTokenOk, parseAddToken, addTokenOk, totpKey, totpOk } from "./codes.js";
 import { isEligible } from "./crm.js";
 import * as pages from "./pages.js";
 
@@ -30,12 +30,12 @@ export function createApp({ cfg, crm, makeApplePass, googleSaveUrl, log = (o) =>
 
   async function check(token, otp, send) {
     const now = new Date();
-    const qr = readQrToken(cfg.secret, token);
+    const qr = parseQrToken(token);
     if (!qr) { log({ event: "scan", result: "unknown code" }); return send(200, pages.invalidPage()); }
-    const member = await crm.byCardCode(qr.cardCode);
+    const member = await crm.byNumber(qr.number);
     const info = { event: "scan", platform: qr.platform, member: member?.Member_Number };
-    if (!member || !isEligible(member) || now > cfg.validUntilEnd) { log({ ...info, result: "not valid" }); return send(200, pages.invalidPage()); }
-    if (qr.platform === "g" && !totpOk(totpKey(cfg.secret, qr.cardCode), otp || "")) { log({ ...info, result: "old code" }); return send(200, pages.scanAgainPage()); }
+    if (!member?.Member_Card_Code || !qrTokenOk(cfg.secret, qr, member.Member_Card_Code) || !isEligible(member) || now > cfg.validUntilEnd) { log({ ...info, result: "not valid" }); return send(200, pages.invalidPage()); }
+    if (qr.platform === "g" && !totpOk(totpKey(cfg.secret, member.Member_Card_Code), otp || "")) { log({ ...info, result: "old code" }); return send(200, pages.scanAgainPage()); }
     log({ ...info, result: "valid" });
     return send(200, pages.validPage(member, now));
   }

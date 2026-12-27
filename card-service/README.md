@@ -1,4 +1,17 @@
-# TNHW membership card service
+# TNHW membership cards
+
+Two kinds of card share the same member numbers and CRM fields: the **home screen card** (in `card/`, first to go out) and the **wallet card** (this folder, for later).
+
+## Home screen card (`../card/`)
+
+Runs on GitHub Pages with no server. The member's link holds a secret. Their phone uses it to put a freshly signed QR code on the screen every 20 seconds. The store's check page (`check.html`) verifies the signature against `cards.json`, a scrambled list of live cards. It shows first name, initial and member number.
+
+1. `node scripts/issue-cards.js` lists who would get a card. `--apply links.csv` saves numbers and codes in the CRM.
+2. `node scripts/publish-cards.js <days> <valid until>` rewrites `card/cards.json` from the CRM. Commit and push it to `main`.
+
+**A CRM change (a stopped, replaced or no longer qualifying member) only takes effect once step 2 has been run and pushed.** If nobody refreshes the list within the given number of days, every card says "can't check".
+
+## Wallet card service
 
 Makes Apple Wallet and Google Wallet cards for members, and runs the page a store sees when it scans one. The CRM decides who has a valid card; nothing about members is stored here.
 

@@ -24,25 +24,37 @@ export function createCrm({ clientId, clientSecret, refreshToken }, fetchFn = fe
     return token;
   };
 
-  async function findOne(where, retry = true) {
+  async function query(where, limit, retry = true) {
     const r = await fetchFn("https://www.zohoapis.com/crm/v8/coql", {
       method: "POST",
       headers: { Authorization: `Zoho-oauthtoken ${await accessToken()}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ select_query: `select ${FIELDS} from Contacts where ${where} limit 2` }),
+      body: JSON.stringify({ select_query: `select ${FIELDS} from Contacts where ${where} order by id asc limit ${limit}` }),
       signal: AbortSignal.timeout(8000),
     });
-    if (r.status === 204) return null;
-    if (r.status === 401 && retry) { token = null; return findOne(where, false); }
+    if (r.status === 204) return { data: [] };
+    if (r.status === 401 && retry) { token = null; return query(where, limit, false); }
     if (!r.ok) throw new Error(`CRM query failed: ${r.status}`);
-    const { data } = await r.json();
+    return r.json();
+  }
+  async function findOne(where) {
+    const { data } = await query(where, 2);
     return data?.length === 1 ? data[0] : null;
   }
 
   // Both values are checked against strict patterns before they reach here; checked again because they go into a query.
   return {
-    byCardCode(code) {
-      if (!/^[0-9a-f]{32}$/.test(code)) throw new Error("Bad card code");
-      return findOne(`Member_Card_Code = '${code}'`);
+    byNumber(number) {
+      if (!/^\d{4,8}$/.test(number)) throw new Error("Bad member number");
+      return findOne(`Member_Number = '${number}'`);
+    },
+    async issued() {
+      const all = [];
+      for (let more = true; more;) {
+        const j = await query("Member_Card_Status = 'Issued'", `${all.length}, 200`);
+        all.push(...j.data);
+        more = !!j.info?.more_records;
+      }
+      return all;
     },
     byId(id) {
       if (!/^\d{10,25}$/.test(id)) throw new Error("Bad id");

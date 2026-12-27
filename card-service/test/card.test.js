@@ -39,7 +39,7 @@ before(async () => {
   const find = (ok) => { if (crmDown) throw new Error("down"); return ok ? member : null; };
   const app = createApp({
     cfg, log: (o) => logs.push(o),
-    crm: { byCardCode: async (c) => find(c === member.Member_Card_Code), byId: async (i) => find(i === id) },
+    crm: { byNumber: async (n) => find(n === member.Member_Number), byId: async (i) => find(i === id) },
     makeApplePass: (m) => makeApplePass(cfg, m), googleSaveUrl: createGoogle(cfg, googleFetch),
   });
   const srv = createServer(app).listen(0);
@@ -57,7 +57,7 @@ test("TOTP matches the RFC 6238 test values", () => {
 
 test("a valid iPhone card shows first name and initial only", async () => {
   fresh();
-  const r = await get(`/c/${qrToken(secret, "a", code)}`), t = await r.text();
+  const r = await get(`/c/${qrToken(secret, "a", "1001", code)}`), t = await r.text();
   assert.match(t, /<h1>Valid member/);
   assert.match(t, /Sam O\./);
   assert.doesNotMatch(t, /Sample/);
@@ -67,7 +67,7 @@ test("a valid iPhone card shows first name and initial only", async () => {
 test("the card stops the moment the CRM says so", async () => {
   for (const x of [{ Membership_Standing: "Pending" }, { Constitution_2026_Adopted: false }, { Member_Card_Status: "Stopped" }, { Member_Card_Code: "f".repeat(32) }]) {
     fresh(x);
-    const t = await (await get(`/c/${qrToken(secret, "a", code)}`)).text();
+    const t = await (await get(`/c/${qrToken(secret, "a", "1001", code)}`)).text();
     assert.match(t, /Card not valid/);
     assert.doesNotMatch(t, /Sam|1001/);
   }
@@ -75,8 +75,8 @@ test("the card stops the moment the CRM says so", async () => {
 
 test("made-up, altered and old codes are refused", async () => {
   fresh();
-  const g = qrToken(secret, "g", code);
-  for (const c of [`a.${code}.${"A".repeat(22)}`, qrToken("x".repeat(40), "a", code), g.replace(/^g/, "a"), "a", "%27%20or%201=1"])
+  const g = qrToken(secret, "g", "1001", code);
+  for (const c of [`a.1001.${"A".repeat(22)}`, qrToken("x".repeat(40), "a", "1001", code), g.replace(/^g/, "a"), "a", "%27%20or%201=1"])
     assert.match(await (await get(`/c/${c}`)).text(), /Card not valid/);
   for (const p of ["", "/12345678", `/${otp(-10)}`]) assert.match(await (await get(`/c/${g}${p}`)).text(), /Scan the card again/);
   assert.match(await (await get(`/c/${g}/${otp()}`)).text(), /<h1>Valid member/);
@@ -84,7 +84,7 @@ test("made-up, altered and old codes are refused", async () => {
 
 test("if the CRM can't be reached it says so instead of calling the card bad", async () => {
   fresh(); crmDown = true;
-  const r = await get(`/c/${qrToken(secret, "a", code)}`);
+  const r = await get(`/c/${qrToken(secret, "a", "1001", code)}`);
   crmDown = false;
   assert.equal(r.status, 503);
   assert.match(await r.text(), /can't check right now/);
@@ -94,7 +94,7 @@ test("add links: work, expire, die on reissue, and can't be made from a scanned 
   fresh();
   assert.match(await (await get(link())).text(), /Add to Apple Wallet|add to Apple Wallet/);
   assert.equal((await get(link(1700000000))).status, 404);
-  assert.equal((await get(`/add/${qrToken(secret, "a", code)}`)).status, 404);
+  assert.equal((await get(`/add/${qrToken(secret, "a", "1001", code)}`)).status, 404);
   fresh({ Member_Card_Code: "f".repeat(32) });
   assert.equal((await get(link())).status, 404);
   fresh({ Membership_Standing: "Pending" });
@@ -109,7 +109,7 @@ test("the Apple pass is complete and its signature checks out", async () => {
   execFileSync("unzip", ["-oq", "p.pkpass", "-d", "pass"], { cwd: dir });
   const pass = JSON.parse(readFileSync(join(dir, "pass/pass.json")));
   assert.equal(pass.serialNumber, "1001");
-  assert.equal(pass.barcodes[0].message, `https://card.example/c/${qrToken(secret, "a", code)}`);
+  assert.equal(pass.barcodes[0].message, `https://card.example/c/${qrToken(secret, "a", "1001", code)}`);
   assert.equal(pass.generic.primaryFields[0].value, "Sam O'Sample<b>");
   ssl("smime", "-verify", "-in", "pass/signature", "-inform", "DER", "-content", "pass/manifest.json", "-noverify");
 });
@@ -137,9 +137,9 @@ test("CRM: simultaneous checks share one sign-in, and an expired one is renewed 
     if (url.includes("oauth")) { signIns++; return Response.json({ access_token: "t" + signIns }); }
     return ++queries === 3 ? new Response("", { status: 401 }) : Response.json({ data: [{ id }] });
   });
-  await Promise.all([crm.byCardCode(code), crm.byCardCode(code)]);
+  await Promise.all([crm.byNumber("1001"), crm.byNumber("1001")]);
   assert.equal(signIns, 1);
   assert.equal((await crm.byId(id)).id, id);
   assert.equal(signIns, 2);
-  assert.throws(() => crm.byCardCode("' or 1=1"));
+  assert.throws(() => crm.byNumber("' or 1=1"));
 });

@@ -1,4 +1,4 @@
-import { createSign } from "node:crypto";
+import { createHash, createSign } from "node:crypto";
 import { qrToken, totpKey, TOTP_DIGITS, TOTP_PERIOD } from "./codes.js";
 
 const API = "https://walletobjects.googleapis.com/walletobjects/v1";
@@ -16,7 +16,7 @@ export function buildObject(cfg, member) {
   const image = (file) => ({ sourceUri: { uri: `${cfg.baseUrl}/assets/${file}` }, contentDescription: text("Tara Neighbourhood Watch") });
   return {
     // The card code is part of the id, so a reissued card is a new card and the old one can't be refreshed into it.
-    id: `${cfg.google.issuerId}.${member.Member_Number}_${member.Member_Card_Code.slice(0, 8)}`,
+    id: `${cfg.google.issuerId}.${member.Member_Number}_${createHash("sha256").update(member.Member_Card_Code).digest("hex").slice(0, 8)}`,
     classId: classId(cfg),
     state: "ACTIVE",
     cardTitle: text("Tara Neighbourhood Watch"),
@@ -33,7 +33,7 @@ export function buildObject(cfg, member) {
     validTimeInterval: { end: { date: cfg.validUntilEnd.toISOString() } },
     rotatingBarcode: {
       type: "QR_CODE",
-      valuePattern: `${cfg.baseUrl}/c/${qrToken(cfg.secret, "g", member.Member_Card_Code)}/{totp_value_0}`,
+      valuePattern: `${cfg.baseUrl}/c/${qrToken(cfg.secret, "g", member.Member_Number, member.Member_Card_Code)}/{totp_value_0}`,
       alternateText: "Scan to check this card",
       totpDetails: {
         algorithm: "TOTP_SHA1",

@@ -32,7 +32,7 @@ export function makeApplePass(cfg, member) {
   pass.setExpirationDate(cfg.validUntilEnd);
   pass.setBarcodes({
     format: "PKBarcodeFormatQR",
-    message: `${cfg.baseUrl}/c/${qrToken(cfg.secret, "a", member.Member_Card_Code)}`,
+    message: `${cfg.baseUrl}/c/${qrToken(cfg.secret, "a", member.Member_Number, member.Member_Card_Code)}`,
     messageEncoding: "iso-8859-1",
     altText: "Scan to check this card",
   });

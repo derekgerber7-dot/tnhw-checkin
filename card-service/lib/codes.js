@@ -6,15 +6,16 @@ const same = (a, b) => {
   return x.length === y.length && timingSafeEqual(x, y);
 };
 
-// Code in the QR: <a|g>.<card code>.<signature>. The platform letter is signed, so a code copied from an
-// Android card can't be passed off as an iPhone one to skip the changing part.
-export const qrToken = (secret, platform, cardCode) => `${platform}.${cardCode}.${mac(secret, "qr", platform, cardCode)}`;
+// Code in the QR: <a|g>.<member number>.<signature>. The card code itself stays out of the QR, because it also opens the
+// member's home screen card. The platform letter is signed, so a code copied from an Android card can't be passed off as
+// an iPhone one to skip the changing part.
+export const qrToken = (secret, platform, number, cardCode) => `${platform}.${number}.${mac(secret, "qr", platform, number, cardCode)}`;
 
-export function readQrToken(secret, token) {
-  const m = /^([ag])\.([0-9a-f]{32})\.([\w-]{22})$/.exec(token);
-  if (!m || !same(m[3], mac(secret, "qr", m[1], m[2]))) return null;
-  return { platform: m[1], cardCode: m[2] };
+export function parseQrToken(token) {
+  const m = /^([ag])\.(\d{4,8})\.([\w-]{22})$/.exec(token);
+  return m && { platform: m[1], number: m[2], sig: m[3] };
 }
+export const qrTokenOk = (secret, qr, cardCode) => same(qr.sig, mac(secret, "qr", qr.platform, qr.number, cardCode));
 
 // Personal "add to wallet" link. It is separate from the QR code, so someone who scans a card can't download it.
 // The card code is part of the signature: a new code also kills the old link.
