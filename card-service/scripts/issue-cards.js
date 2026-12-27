@@ -1,18 +1,20 @@
 // Gives every qualifying member a number and a card code in the CRM, and writes their personal links to a CSV.
 //   node scripts/issue-cards.js                      lists what would happen, changes nothing
-//   node scripts/issue-cards.js --apply links.csv    makes the changes
+//   node scripts/issue-cards.js --apply links.csv --until 2028-02-28    makes the changes
 //   ... --only <CRM contact id>                      does it for one member
 // Settings: ZOHO_TNHW_CLIENT_ID, ZOHO_TNHW_CLIENT_SECRET, ZOHO_TNHW_REFRESH_TOKEN. For wallet links too: CARD_SECRET, BASE_URL.
-// Run publish-cards.js afterwards: a home screen card only works once it is on the published list.
+// The CRM adds new cards to the published list within 2 hours (function refresh_member_cards).
 // Members who already have a card keep it. Stopped cards stay stopped. Sends no email.
 import { randomBytes } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { addToken } from "../lib/codes.js";
+import { buildEntry } from "../lib/home-card.js";
 
 const env = process.env;
-const { values: { apply: out, only } } = parseArgs({ options: { apply: { type: "string" }, only: { type: "string" } } });
+const { values: { apply: out, only, until } } = parseArgs({ options: { apply: { type: "string" }, only: { type: "string" }, until: { type: "string" } } });
 if (out !== undefined && !out.endsWith(".csv")) throw new Error("Give a .csv file name for the links");
+if (out !== undefined && !/^\d{4}-\d\d-\d\d$/.test(until ?? "")) throw new Error("Give --until YYYY-MM-DD, the last day the cards work");
 if (only !== undefined && !/^\d{10,25}$/.test(only)) throw new Error("--only needs a CRM contact id");
 const HOME_CARD = "https://derekgerber7-dot.github.io/tnhw-checkin/card/";
 const LINK_DAYS = 60, FIRST_NUMBER = 1001;
@@ -44,9 +46,12 @@ const members = (await select("(Membership_Standing = 'Active' and Constitution_
 const numbered = await select("Member_Number is not null"); // includes people who left: numbers are never reused
 let next = Math.max(FIRST_NUMBER - 1, ...numbered.map((m) => Number(m.Member_Number) || 0)) + 1;
 const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Johannesburg" });
-const todo = members.filter((m) => m.Member_Card_Status !== "Stopped" && !m.Member_Card_Code).map((m) => ({
-  id: m.id, Member_Number: m.Member_Number || String(next++), Member_Card_Code: randomBytes(16).toString("hex"), Member_Card_Status: "Issued", Member_Card_Issued_On: today,
-}));
+const todo = [];
+for (const m of members.filter((m) => m.Member_Card_Status !== "Stopped" && !m.Member_Card_Code)) {
+  const card = { id: m.id, Member_Number: m.Member_Number || String(next++), Member_Card_Code: randomBytes(16).toString("hex"), Member_Card_Status: "Issued", Member_Card_Issued_On: today };
+  if (out) card.Member_Card_List_Entry = await buildEntry({ ...m, ...card }, until);
+  todo.push(card);
+}
 console.log(`${members.length} qualify, ${members.filter((m) => !m.Email).length} without email, ${todo.length} need a new card`);
 
 if (out) {

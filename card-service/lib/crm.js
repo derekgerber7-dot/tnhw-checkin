@@ -1,6 +1,6 @@
 const FIELDS = "id, First_Name, Last_Name, Member_Number, Member_Card_Code, Member_Card_Status, Membership_Standing, Constitution_2026_Adopted";
 
-// Who may hold a card. Change the rule here, and in scripts/issue-cards.js where it selects members.
+// Who may hold a card. Change the rule here, in scripts/issue-cards.js where it selects members, and in the CRM function publish_member_cards.
 export const isEligible = (m) =>
   m.Membership_Standing === "Active" && m.Constitution_2026_Adopted === true && m.Member_Card_Status === "Issued";
 
@@ -46,15 +46,6 @@ export function createCrm({ clientId, clientSecret, refreshToken }, fetchFn = fe
     byNumber(number) {
       if (!/^\d{4,8}$/.test(number)) throw new Error("Bad member number");
       return findOne(`Member_Number = '${number}'`);
-    },
-    async issued() {
-      const all = [];
-      for (let more = true; more;) {
-        const j = await query("Member_Card_Status = 'Issued'", `${all.length}, 200`);
-        all.push(...j.data);
-        more = !!j.info?.more_records;
-      }
-      return all;
     },
     byId(id) {
       if (!/^\d{10,25}$/.test(id)) throw new Error("Bad id");
