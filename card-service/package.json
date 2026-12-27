@@ -1,0 +1,10 @@
+{
+  "name": "tnhw-card-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Issues and checks Tara Neighbourhood Watch digital membership cards",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" },
+  "dependencies": { "passkit-generator": "3.7.2" }
+}
