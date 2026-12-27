@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Tara Neighbourhood Watch: debit order</title>
+<style>
+ body{margin:0;background:#eef0f3;font-family:Arial,Helvetica,sans-serif;color:#222}
+ .card{max-width:720px;margin:14px auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+ .logo{display:block;margin:0 auto 14px;width:240px;max-width:80%}
+ h1{font-size:22px;text-align:center;margin:6px 0 6px}
+ .intro{text-align:center;color:#555;margin:0 0 18px;line-height:1.45}
+ fieldset{border:1px solid #d5d9df;border-radius:8px;padding:12px 16px 16px;margin:0 0 16px}
+ legend{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#555;font-weight:bold;padding:0 6px}
+ label{display:block;font-size:13px;color:#555;margin:10px 0 4px}
+ input,select{width:100%;box-sizing:border-box;border:1px solid #c9ced6;border-radius:6px;padding:9px 10px;font:inherit;background:#fff}
+ input[readonly]{background:#f5f7fa;color:#444}
+ .row{display:flex;gap:10px}.row>div{flex:1}
+ .req::after{content:" *";color:#b42318}
+ .chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;color:#222;line-height:1.4}
+ .chk input{width:18px;height:18px;margin-top:1px;flex:0 0 18px;accent-color:#1e7e34}
+ .hint{font-size:13px;margin-top:6px;line-height:1.4}.good{color:#1e7e34}
+ .small{font-size:12px;color:#666;line-height:1.45}
+ .terms{border:1px solid #d5d9df;border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.5;color:#333;background:#fafbfc}
+ .terms b{display:block;margin-top:8px}
+ .lock{background:#eef6ff;border:1px solid #c7dcf5;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;color:#1e3a5f;margin:0 0 16px}
+ .hint.warn{color:#b45309}.hide{display:none}
+ .ok{background:#e8f5ec;border:1px solid #b7dfc3;border-radius:8px;padding:14px 16px;font-size:16px;line-height:1.5}
+ .err{background:#fdecea;border:1px solid #f3b7b0;border-radius:8px;padding:14px 16px;line-height:1.5}
+ button:disabled{opacity:.6}
+ button{width:100%;background:#1e7e34;color:#fff;border:0;border-radius:8px;padding:14px;font-size:16px;font-weight:bold}
+ .foot{text-align:center;font-size:12px;color:#888;margin:18px 0 30px}
+ @media(max-width:620px){.row{flex-direction:column;gap:0}}
+</style>
+</head><body>
+<div class="card">
+ <img class="logo" src="logo.png" alt="Tara Neighbourhood Watch">
+ <div id="busy" class="hide">Sending…</div>
+ <div id="thanks" class="ok hide">Thank you! Your debit order mandate has been signed and sent securely to Tara Neighbourhood Watch. You'll get a confirmation email shortly, showing only the last four digits of your account. Your bank statement will show “TNW”.</div>
+ <div id="bad" class="err hide">This link isn't valid or has expired. Please use the button in your latest email from Tara Neighbourhood Watch, or email finance@taranhw.co.za and we'll help.</div>
+ <form id="form" class="hide" novalidate autocomplete="off">
+ <h1>Set up your monthly debit order</h1>
+ <p class="intro">Thank you for supporting Tara Neighbourhood Watch. Check your details, add your bank account and press the button. TNHW is a PBO, so your contributions qualify for a Section 18A tax certificate.</p>
+ <div class="lock">&#128274; Your bank details are encrypted on this page before they are sent, and kept only in TNHW's restricted finance records. They are never shown in emails or shared outside TNHW and its collection agent, Fast Forward Finance.</div>
+
+ <fieldset><legend>A. Account holder</legend>
+  <label class="chk" style="margin-top:4px"><input type="checkbox" id="own" checked><span>The bank account is in my own name (untick if it belongs to a company, trust or someone else)</span></label>
+  <div class="row"><div><label for="hn" class="req">Name of account holder</label><input id="hn" maxlength="120"></div>
+   <div><label for="idn" class="req" id="idl">ID number</label><input id="idn" maxlength="20" inputmode="numeric" placeholder="13 digits"></div></div>
+  <div id="behalf" class="row hide"><div><label for="sb" class="req">Signed by (your name)</label><input id="sb" maxlength="120"></div>
+   <div><label for="cap" class="req">Your position or capacity</label><input id="cap" maxlength="80" placeholder="e.g. Trustee, Director, Spouse"></div></div>
+  <div id="behalfnote" class="small hide">By signing you warrant that you are duly authorised to sign for the account holder.</div>
+  <div class="row"><div><label for="mob" class="req">Mobile</label><input id="mob" maxlength="20" inputmode="tel"></div>
+   <div><label for="em" class="req">Email</label><input id="em" type="email" maxlength="100"></div></div>
+  <label for="addr">Residential address</label><input id="addr" readonly>
+  <div class="small">From our member records. If it's wrong, please let us know at finance@taranhw.co.za.</div>
+ </fieldset>
+
+ <fieldset><legend>Bank account</legend>
+  <div class="row"><div><label for="bank" class="req">Bank</label><select id="bank"><option value="">Choose your bank…</option></select></div>
+   <div><label for="bc" class="req">Branch code</label><input id="bc" maxlength="6" inputmode="numeric" readonly></div></div>
+  <div class="hint" id="bhint"></div>
+  <div class="row"><div><label for="acc" class="req">Account number</label><input id="acc" maxlength="16" inputmode="numeric" autocomplete="off"></div>
+   <div><label for="typ" class="req">Type of account</label><select id="typ"><option value="">Choose…</option><option value="Cheque">Cheque / current</option><option>Savings</option><option>Transmission</option></select></div></div>
+  <label for="acc2" class="req">Type the account number again</label><input id="acc2" maxlength="16" inputmode="numeric" autocomplete="off">
+ </fieldset>
+
+ <fieldset><legend>Your contribution</legend>
+  <div class="row"><div><label for="amt" class="req">Amount per month (R)</label><input id="amt" inputmode="decimal" maxlength="7"></div>
+   <div><label for="day" class="req">Debit day</label><select id="day"><option value="1">1st of the month</option><option value="15">15th</option><option value="25">25th</option></select></div>
+   <div><label for="first" class="req">First debit</label><select id="first"></select></div></div>
+  <div class="small">R100 a month keeps you a contributing member (R1,200 a year). Your bank statement will show “TNW”.</div>
+ </fieldset>
+
+ <fieldset><legend>B–F. Mandate terms</legend>
+  <div class="terms">
+   <b>A. Authority</b>I/We authorise Tara Neighbourhood Watch to issue and deliver payment instructions to my/our bank for collection against the account above, in terms of this authority and mandate. The payment instructions will be presented on or shortly after the chosen debit day each month and will carry the reference “TNW”, which will show on my/our bank statement. They may be adjusted only with my/our written consent. If the debit day falls on a weekend or public holiday, the instruction may be processed on the next business day. This mandate stays in force until cancelled in writing, with one month's notice, emailed to finance@taranhw.co.za.
+   <b>B. Mandate</b>I/We acknowledge that all payment instructions issued by Tara Neighbourhood Watch shall be treated by my/our bank as if they had been issued by me/us personally.
+   <b>C. Cancellation</b>I/We may cancel this authority and mandate at any time by giving written notice. Cancellation does not entitle me/us to a refund of amounts already collected in terms of this mandate, unless collected in error or in excess of the agreed amount.
+   <b>D. Assignment</b>I/We acknowledge that this mandate may be ceded or assigned to a third party only if the terms remain unchanged and I/we are notified accordingly.
+   <b>E. Consent to process personal information (POPIA)</b>I/We consent to the collection, use and secure storage of my/our personal and banking information by Tara Neighbourhood Watch, and its collection agent, for the sole purpose of facilitating and maintaining this debit order, in accordance with the Protection of Personal Information Act.
+   <b>F. Non-repudiation</b>I/We confirm that all payments collected within the agreed terms shall be regarded as valid and binding and may not be reversed unless they were collected in error or contrary to this mandate.
+  </div>
+  <label class="chk"><input type="checkbox" id="agree"><span class="req">I am the account holder (or duly authorised to sign for the account holder), and I agree to this authority and mandate.</span></label>
+  <label class="chk"><input type="checkbox" id="pop"><span class="req">I consent to TNHW processing my personal and banking information for this debit order (POPIA).</span></label>
+  <div class="row"><div><label for="sig" class="req">Type your full name as your signature</label><input id="sig" maxlength="120"></div>
+   <div><label for="at" class="req">Signed at</label><input id="at" maxlength="80" value="Durbanville"></div>
+   <div><label for="on">Signed on</label><input id="on" readonly></div></div>
+  <div class="small">Typing your name and pressing the button is your electronic signature on this mandate. You'll get a confirmation email showing only the last four digits of your account.</div>
+ </fieldset>
+ <div class="hint warn" id="msg"></div>
+ <button type="submit" id="go">Sign and set up my debit order</button>
+ </form>
+</div>
+<div class="foot">Tara Neighbourhood Watch · DCS 15/18/657 · PBO 930071338 · taranhw.co.za</div>
+<script>
+// Link format: debit.html?id=<ContactId>&t=<Address_Check_Token>#k=<apikey>&x=<32-char key>&n=<name>&e=<email>&m=<mobile>&a=<address>&amt=<amount>
+// Everything after # stays in the browser and is never sent to any server.
+// The account number and ID number are encrypted here (AES-256-CBC) with the key x before they are sent, so the
+// request that reaches Zoho carries only ciphertext. The CRM function debit_order_api holds the same key and decrypts.
+// Zoho rejects function calls that carry an Origin header, so the answer goes as a no-cors GET and can't be read back.
+const H=new URLSearchParams(location.hash.slice(1));
+const KEY=H.get("k")||"", X=H.get("x")||"";
+const API="https://www.zohoapis.com/crm/v7/functions/debit_order_api/actions/execute?auth_type=apikey&zapikey="+encodeURIComponent(KEY);
+const q=new URLSearchParams(location.search), id=q.get("id")||"", t=q.get("t")||"";
+const $=x=>document.getElementById(x);
+// Universal branch codes (bank, code). "Other" lets the member type it.
+const BANKS=[["Absa","632005"],["African Bank","430000"],["Bank Zero","888000"],["Capitec","470010"],["Discovery Bank","679000"],["FNB","250655"],["Investec","580105"],["Nedbank","198765"],["Old Mutual","462005"],["Standard Bank","051001"],["TymeBank","678910"],["Other",""]];
+function show(el){["busy","thanks","bad","form"].forEach(x=>$(x).classList.add("hide"));$(el).classList.remove("hide");window.scrollTo(0,0);}
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function fillFirst(){
+ const d=+$("day").value, now=new Date(), min=new Date(now.getFullYear(),now.getMonth(),now.getDate()+7), sel=$("first"), keep=sel.value;
+ sel.innerHTML="";
+ for(let i=0;i<5;i++){const x=new Date(now.getFullYear(),now.getMonth()+i,d);if(x<min)continue;if(sel.options.length>=3)break;
+  const o=document.createElement("option");o.value=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");o.textContent=d+" "+MONTHS[x.getMonth()]+" "+x.getFullYear();sel.appendChild(o);}
+ if([...sel.options].some(o=>o.value===keep))sel.value=keep;
+}
+function bankChange(){
+ const b=BANKS.find(x=>x[0]===$("bank").value), h=$("bhint");
+ if(!b){$("bc").value="";$("bc").readOnly=true;h.textContent="";return;}
+ if(b[1]){$("bc").value=b[1];$("bc").readOnly=true;h.className="hint good";h.textContent="✔ "+b[0]+" uses one universal branch code, filled in for you.";}
+ else{$("bc").value="";$("bc").readOnly=false;h.className="hint";h.textContent="Please type your branch code (6 digits).";}
+}
+function ownChange(){const o=$("own").checked;$("behalf").classList.toggle("hide",o);$("behalfnote").classList.toggle("hide",o);$("idl").textContent=o?"ID number":"ID or registration number of the account holder";}
+async function enc(text){
+ const ivb=crypto.getRandomValues(new Uint8Array(16)), A="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+ const iv=[...ivb].map(b=>A[b%A.length]).join(""), te=new TextEncoder();
+ const k=await crypto.subtle.importKey("raw",te.encode(X),{name:"AES-CBC"},false,["encrypt"]);
+ const c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-CBC",iv:te.encode(iv)},k,te.encode(text)));
+ let s="";for(const b of c)s+=String.fromCharCode(b);
+ return {iv:iv,c:btoa(s)};
+}
+function init(){
+ if(!id||!t||!KEY||X.length!==32||!window.crypto||!crypto.subtle){show("bad");return;}
+ for(const [n] of BANKS){const o=document.createElement("option");o.value=n;o.textContent=n;$("bank").appendChild(o);}
+ $("hn").value=H.get("n")||"";$("em").value=H.get("e")||"";$("mob").value=H.get("m")||"";$("addr").value=H.get("a")||"";
+ const a=(H.get("amt")||"").replace(/[^\d.]/g,"");$("amt").value=a&&+a>0?a:"100";
+ $("on").value=new Date().toLocaleDateString("en-ZA",{day:"numeric",month:"long",year:"numeric"});
+ fillFirst();show("form");
+}
+$("day").addEventListener("change",fillFirst);
+$("bank").addEventListener("change",bankChange);
+$("own").addEventListener("change",ownChange);
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const v=x=>$(x).value.trim(), own=$("own").checked, acc=v("acc").replace(/\D/g,""), idn=v("idn").replace(/\s/g,""), amt=v("amt").replace(/[^\d.]/g,"");
+ const miss=[];
+ if(v("hn").length<3)miss.push("the account holder's name");
+ if(own?!/^\d{13}$/.test(idn):idn.length<4)miss.push(own?"a 13-digit ID number":"the ID or registration number");
+ if(!own&&(!v("sb")||!v("cap")))miss.push("who is signing and in what capacity");
+ if(v("mob").replace(/\D/g,"").length<9)miss.push("mobile number");
+ if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v("em")))miss.push("a valid email");
+ if(!$("bank").value)miss.push("your bank"); if(!/^\d{6}$/.test(v("bc")))miss.push("a 6-digit branch code");
+ if(acc.length<6)miss.push("account number"); else if(acc!==v("acc2").replace(/\D/g,""))miss.push("the same account number twice");
+ if(!$("typ").value)miss.push("type of account");
+ if(!amt||+amt<10)miss.push("the monthly amount"); if(!$("first").value)miss.push("the first debit date");
+ if(!$("agree").checked)miss.push("agreeing to the mandate"); if(!$("pop").checked)miss.push("the POPIA consent");
+ if(v("sig").length<4)miss.push("your typed signature"); if(!v("at"))miss.push("where you are signing");
+ if(miss.length){$("msg").textContent="Please complete: "+miss.join(", ")+".";return;}
+ $("msg").textContent="";$("go").disabled=true;show("busy");
+ try{
+  const sec=await enc(JSON.stringify({acc:acc,idn:idn}));
+  const j={own:own,hn:v("hn"),sb:own?"":v("sb"),cap:own?"":v("cap"),mob:v("mob"),em:v("em"),addr:v("addr"),
+   bank:$("bank").value,bc:v("bc"),typ:$("typ").value,l4:acc.slice(-4),amt:amt,day:$("day").value,first:$("first").value,
+   agree:true,pop:true,sig:v("sig"),at:v("at"),iv:sec.iv,sec:sec.c};
+  const u=API+"&id="+encodeURIComponent(id)+"&t="+encodeURIComponent(t)+"&j="+encodeURIComponent(JSON.stringify(j));
+  await fetch(u,{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store"});
+  ["acc","acc2","idn"].forEach(x=>$(x).value="");
+  show("thanks");
+ }catch(err){$("go").disabled=false;show("form");$("msg").textContent="Something went wrong while sending. Please try again in a minute, or email finance@taranhw.co.za.";}
+});
+init();
+</script>
+</body></html>
