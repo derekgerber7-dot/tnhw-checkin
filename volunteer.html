@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer</title>
+<meta name="description" content="Tara Neighbourhood Watch is run by volunteer residents of Tara, Durbanville.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#111111}a:hover{color:#5a4a00}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.h{font-family:Archivo,Inter,sans-serif}
+.card{background:#ffffff;border:1px solid #e4e4e0;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;box-sizing:border-box}
+.dark{background:#141414;color:#ffffff}.dark:hover{background:#333333;color:#ffffff}
+.line{border:1.5px solid #141414;color:#141414;background:#ffffff}.line:hover{background:#f4f4f1;color:#141414}
+.tag{display:inline-block;width:36px;height:6px;border-radius:3px;background:#FFE500}
+</style>
+<style>
+@media (max-width: 720px) { h1.h { font-size: 38px !important; } h2.h { font-size: 28px !important; } }
+.form-error { color: #a12a1a; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #1c1c1c; background: #ffffff; min-height: 100vh">
+<header style="border-bottom: 1px solid #ececea; background: #ffffff">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+<img src="assets/logo.png" alt="Tara Neighbourhood Watch" style="height: 46px; width: auto">
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px; font-weight: 500">
+<a href="index.html#about" style="text-decoration: none">About</a>
+<a href="volunteer.html" style="text-decoration: none">Volunteer</a>
+<a href="sponsors.html" style="text-decoration: none">Sponsor us</a>
+<a href="faq.html" style="text-decoration: none">FAQ</a>
+<a href="numbers.html" style="text-decoration: none">Important numbers</a>
+<a href="#contact" style="text-decoration: none">Contact</a>
+<a class="btn line" href="members.html" style="min-height: 44px; font-size: 15px">Members</a>
+<a class="btn dark" href="become-a-member.html" style="min-height: 44px; font-size: 15px">Join</a>
+</nav>
+</div>
+</header>
+<main class="wrap" style="padding-top: 56px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 48px">
+<aside style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px">
+<span class="tag"></span>
+<h1 class="h" style="margin: 0; font-size: 44px; line-height: 1.08; font-weight: 800; color: #141414">Volunteer with us</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3d3d3a">Tell us how you would like to help. The volunteer co-ordinator will contact you to set up a first shift or patrol.</p>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid #ececea; border-radius: 14px; background: #fafaf7">
+<strong class="h" style="font-size: 17px; color: #141414">Good to know</strong>
+<span style="font-size: 15px; line-height: 1.5">• Volunteers must be members of the watch</span>
+<span style="font-size: 15px; line-height: 1.5">• You choose how often you help</span>
+<span style="font-size: 15px; line-height: 1.5">• You can change or stop at any time</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #55554f">Not a member yet? <a href="become-a-member.html">Become a member</a> first.</p>
+</aside>
+<section style="flex: 999 1 560px; min-width: 0">
+<div data-when="form">
+<form data-form="volunteer" style="display: flex; flex-direction: column; gap: 22px; padding: 32px; border: 1px solid #e4e4e0; border-radius: 16px; background: #ffffff">
+<h2 class="h" style="margin: 0; font-size: 22px; color: #141414">About you</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; flex: 1 1 240px"><span>First name <span style="color: #8a1c1c">*</span></span><input name="first" type="text" required autocomplete="given-name" style="min-height: 48px; padding: 0 14px; border: 1px solid #c9c9c2; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #1c1c1c"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; flex: 1 1 240px"><span>Surname <span style="color: #8a1c1c">*</span></span><input name="last" type="text" required autocomplete="family-name" style="min-height: 48px; padding: 0 14px; border: 1px solid #c9c9c2; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #1c1c1c"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; flex: 1 1 240px"><span>Email <span style="color: #8a1c1c">*</span></span><input name="email" type="email" required autocomplete="email" style="min-height: 48px; padding: 0 14px; border: 1px solid #c9c9c2; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #1c1c1c"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; flex: 1 1 240px"><span>Cellphone <span style="color: #8a1c1c">*</span></span><input name="mobile" type="tel" required autocomplete="tel" style="min-height: 48px; padding: 0 14px; border: 1px solid #c9c9c2; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #1c1c1c"></label>
+</div>
+<h2 class="h" style="margin: 8px 0 0; font-size: 22px; color: #141414">Your home</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; flex: 1 1 240px"><span>House number or unit <span style="color: #8a1c1c">*</span></span><input name="house" type="text" required style="min-height: 48px; padding: 0 14px; border: 1px solid #c9c9c2; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #1c1c1c"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; flex: 1 1 240px"><span>Street <span style="color: #8a1c1c">*</span></span><select name="street" required style="min-height: 48px; padding: 0 14px; border: 1px solid #c9c9c2; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #1c1c1c"><option value="">Choose your street</option><option>Tara Road</option><option>Uitsig Road</option><option>Pioneer Road</option><option>Constantia Road</option><option>Constantia Mews</option><option>Roosmaryn Street</option><option>Catherine Estate</option><option>Lynwood</option><option>Krisant</option><option>Durbanville Country Estate</option><option>Fairtrees Park</option><option>Other street</option></select></label>
+</div>
+<h2 class="h" style="margin: 8px 0 0; font-size: 22px; color: #141414">How would you like to help?</h2>
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<label style="display: flex; align-items: flex-start; gap: 10px; min-height: 44px; line-height: 1.5"><input type="checkbox" name="role" value="housekeeping" style="width: 20px; height: 20px; margin-top: 2px"><span><strong>Housekeeping patrol</strong>: one hour a month driving the neighbourhood.</span></label>
+<label style="display: flex; align-items: flex-start; gap: 10px; min-height: 44px; line-height: 1.5"><input type="checkbox" name="role" value="response" style="width: 20px; height: 20px; margin-top: 2px"><span><strong>Response member</strong>: help guard street entrances during an incident.</span></label>
+<label style="display: flex; align-items: flex-start; gap: 10px; min-height: 44px; line-height: 1.5"><input type="checkbox" name="role" value="virtual" style="width: 20px; height: 20px; margin-top: 2px"><span><strong>Virtual patroller</strong>: one evening a month watching camera alerts.</span></label>
+<label style="display: flex; align-items: flex-start; gap: 10px; min-height: 44px; line-height: 1.5"><input type="checkbox" name="role" value="captain" style="width: 20px; height: 20px; margin-top: 2px"><span><strong>Street captain</strong>: the contact person for your street.</span></label>
+<label style="display: flex; align-items: flex-start; gap: 10px; min-height: 44px; line-height: 1.5"><input type="checkbox" name="role" value="other" style="width: 20px; height: 20px; margin-top: 2px"><span><strong>Something else</strong>: admin, events, greenbelt clean-ups or a skill you can offer.</span></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600"><span>When are you usually available? <span style="font-weight: 400; color: #5f5f58">(optional)</span></span><textarea name="availability" rows="3" style="padding: 12px 14px; border: 1px solid #c9c9c2; border-radius: 10px; font: inherit; font-size: 16px; resize: vertical" placeholder="For example: weekday evenings, or Saturday mornings"></textarea></label>
+<label style="display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.55; padding: 16px; border-radius: 12px; background: #fafaf7; border: 1px solid #ececea"><input type="checkbox" name="popia" required style="width: 20px; height: 20px; margin-top: 2px; flex: none"><span>I agree that Tara Neighbourhood Watch may keep and use my details to arrange volunteering, as the POPIA notice explains. They are never sold or shared outside the watch. <span style="color: #8a1c1c">*</span></span></label>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<button type="submit" class="btn dark" style="border: 0; cursor: pointer">Send my offer to help</button>
+<span style="font-size: 14px; color: #55554f">Fields marked * are required.</span>
+</div>
+</form>
+</div>
+<div data-when="sent" hidden>
+<div role="status" style="display: flex; flex-direction: column; gap: 16px; padding: 40px 32px; border: 1px solid #e4e4e0; border-radius: 16px; background: #ffffff">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #FFE500; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+<h2 class="h" style="margin: 0; font-size: 30px; color: #141414">Thank you for offering to help</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3d3d3a">The volunteer co-ordinator will contact you within a week to talk about your first patrol or shift.</p>
+<div><a class="btn line" href="index.html">Back to home</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer id="contact" style="border-top: 1px solid #ececea; background: #ffffff">
+<div class="wrap" style="padding-top: 48px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 14px; flex: 1 1 300px">
+<div style="display: flex; flex-direction: column; gap: 10px"><img src="assets/logo.png" alt="Tara Neighbourhood Watch" style="height: 52px; width: auto; align-self: flex-start"><span style="font-size: 14px; color: #55554f">Registered with Durbanville CPF · DOCS accredited</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; flex: 1 1 240px">
+<strong style="color: #141414">Contact</strong>
+<a href="mailto:info@taranhw.co.za">info@taranhw.co.za</a>
+<a href="mailto:finance@taranhw.co.za">finance@taranhw.co.za</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; flex: 1 1 240px">
+<strong style="font-size: 14px; color: #141414">Members</strong>
+<a href="become-a-member.html">Become a member</a>
+<a href="members.html">Members area</a>
+<a href="volunteer.html">Volunteer</a>
+<a href="numbers.html">Important numbers</a>
+<a href="faq.html">FAQ</a>
+<a href="sponsors.html">Sponsor the watch</a>
+<a href="https://derekgerber7-dot.github.io/tnhw-checkin/update.html">Update my details</a>
+</div>
+</div>
+<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #5f5f58">© 2026 Tara Neighbourhood Watch. We handle your personal information under POPIA and use it only to run the watch.</div>
+</footer>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
