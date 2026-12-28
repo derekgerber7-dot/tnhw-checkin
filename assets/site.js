@@ -14,7 +14,9 @@
   function val(f, n) { var e = f.elements[n]; return e ? String(e.value || '').trim() : ''; }
   function all(f, n) { return Array.prototype.map.call(f.querySelectorAll('[name="' + n + '"]:checked'), function (e) { return e.value; }); }
   function uniq(a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); }
+  var GROUPS = ['Catherine Estate', 'Constantia Road', 'Durbanville Country Estate', 'Eldorado Road', 'Fairtrees Park', 'Felicia Street', 'Krisant Street', 'Lynwood Road', 'Merry Rocks Close', 'Oudewerf Close', 'Pioneer Road', 'Roosmaryn Street', 'Sunset Close', 'Tara Road', 'Uitsig Road', 'Verbena Road', 'Werda Road'];
   function street(f) { var s = val(f, 'street'); return s === 'Other street' ? '' : s; }
+  function group(f) { var s = street(f); return GROUPS.indexOf(s) >= 0 ? s : ''; }
   function splitName(full) { var p = full.split(/\s+/); var first = p.shift() || ''; return [first, p.join(' ') || first]; }
 
   var BUILD = {
@@ -22,7 +24,7 @@
       add('First Name', val(f, 'first')); add('Last Name', val(f, 'last'));
       add('Email', val(f, 'email')); add('Mobile', val(f, 'mobile'));
       add('Address - Flat / House No./ Building / Apartment Name', (val(f, 'house') + ' ' + (street(f) || val(f, 'otherstreet'))).trim());
-      if (street(f)) add('LEADCF3', street(f));
+      if (group(f)) add('LEADCF3', group(f));
       var t = (f.querySelector('[name="tenure"]:checked') || {}).value;
       if (t) add('LEADCF4', t === 'own' ? 'Owner' : 'Tenant');
       uniq(all(f, 'help').map(function (h) { return HELP[h]; })).forEach(function (h) { add('LEADCF5', h); });
@@ -30,7 +32,7 @@
     volunteer: function (f, add) {
       add('First Name', val(f, 'first')); add('Last Name', val(f, 'last'));
       add('Email', val(f, 'email')); add('Mobile', val(f, 'mobile'));
-      if (street(f)) add('LEADCF3', street(f));
+      if (group(f)) add('LEADCF3', group(f));
       uniq(all(f, 'role').map(function (h) { return HELP[h]; })).forEach(function (h) { add('LEADCF5', h); });
       var where = (val(f, 'house') + ' ' + (street(f) || 'other street')).trim();
       add('LEADCF6', ('Lives at ' + where + '. ' + val(f, 'availability')).slice(0, 255));
