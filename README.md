@@ -1,6 +1,16 @@
-# Tara Neighbourhood Watch: member address check-in
+# Tara Neighbourhood Watch: website and member pages
 
-The page members reach from the twice-yearly "Are you still at …?" email. Answers go straight into the TNHW Zoho CRM (function address_checkin_api), checked against a per-member token. No member data is stored here.
+## Public website
+
+`index.html`, `become-a-member.html`, `volunteer.html`, `sponsors.html`, `members.html`, `numbers.html` and `faq.html` are the public TNHW website (to be served on taranhw.co.za). Built from the Design canvas preview by the scripts in project files "TNHW Website/Launch site 2026-12-28". Forms post to Zoho CRM webforms (no API key) through `assets/site.js`; a form with no CRM target set shows an "email us" message instead.
+
+Old address check-in links (`/?id=...&t=...`) are passed on from `index.html` to `checkin.html`.
+
+Do not add a `CNAME` file until the taranhw.co.za DNS points at GitHub Pages: once set, every github.io link (cards, QR codes, emails) redirects to taranhw.co.za.
+
+## Address check-in
+
+`checkin.html` is the page members reach from the twice-yearly "Are you still at …?" email. Answers go straight into the TNHW Zoho CRM (function address_checkin_api), checked against a per-member token. No member data is stored here.
 
 ## Join page (new residents / prospects)
 

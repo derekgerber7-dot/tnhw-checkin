@@ -1,72 +1,221 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-ZA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Tara Neighbourhood Watch: address check-in</title>
+<title>Tara Neighbourhood Watch, Durbanville</title>
+<meta name="description" content="Tara Neighbourhood Watch is run by volunteer residents of Tara, Durbanville.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
- body{margin:0;background:#eef0f3;font-family:Arial,Helvetica,sans-serif;color:#222}
- .card{max-width:560px;margin:24px auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
- .logo{display:block;margin:0 auto 18px;width:240px;max-width:80%}
- h1{font-size:22px;text-align:center;margin:6px 0 18px}
- .ok{background:#e8f5ec;border:1px solid #b7dfc3;border-radius:8px;padding:14px 16px;font-size:16px;line-height:1.5}
- .err{background:#fdecea;border:1px solid #f3b7b0;border-radius:8px;padding:14px 16px;line-height:1.5}
- label.opt{display:flex;gap:12px;border:1px solid #d5d9df;border-radius:8px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
- label.opt:has(input:checked){border-color:#1e7e34;background:#f1f8f3}
- label.opt input{margin-top:3px;accent-color:#1e7e34;width:18px;height:18px}
- .t{font-weight:bold}.s{font-size:13px;color:#666;margin-top:2px}
- textarea{width:100%;box-sizing:border-box;border:1px solid #c9ced6;border-radius:8px;padding:10px;font:inherit;min-height:70px}
- .lbl{font-size:13px;color:#555;margin:14px 0 6px}
- button{width:100%;background:#1e7e34;color:#fff;border:0;border-radius:8px;padding:14px;font-size:16px;font-weight:bold;margin-top:14px;cursor:pointer}
- button:disabled{opacity:.6}
- .foot{text-align:center;font-size:12px;color:#888;margin:18px 0 30px}
- .hide{display:none}
+body{margin:0;background:#ffffff}
+a{color:#111111}a:hover{color:#5a4a00}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.h{font-family:Archivo,Inter,sans-serif}
+.card{background:#ffffff;border:1px solid #e4e4e0;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;box-sizing:border-box}
+.dark{background:#141414;color:#ffffff}.dark:hover{background:#333333;color:#ffffff}
+.line{border:1.5px solid #141414;color:#141414;background:#ffffff}.line:hover{background:#f4f4f1;color:#141414}
+.tag{display:inline-block;width:36px;height:6px;border-radius:3px;background:#FFE500}
 </style>
+<style>
+@media (max-width: 720px) { h1.h { font-size: 38px !important; } h2.h { font-size: 28px !important; } }
+.form-error { color: #a12a1a; font-size: 15px; }
+</style>
+<script>
+// Old address check-in links (?id=...&t=...) went to this page: send them on.
+(function(){var q=location.search;if(/[?&]id=/.test(q)&&/[?&]t=/.test(q)){location.replace('checkin.html'+q+location.hash);}})();
+</script>
 </head>
 <body>
-<div class="card">
- <img class="logo" src="logo.png" alt="Tara Neighbourhood Watch">
- <div id="busy">Recording your answer…</div>
- <div id="thanks" class="ok hide"></div>
- <div id="bad" class="err hide">This link isn't valid or has expired. Please use the button in your latest email from Tara Neighbourhood Watch, or reply to that email and we'll help.</div>
- <form id="form" class="hide">
-  <h1>What has changed?</h1>
-  <label class="opt"><input type="radio" name="r" value="out"><div><div class="t">I've moved out of the Tara area</div><div class="s">We'll close your membership with thanks.</div></div></label>
-  <label class="opt"><input type="radio" name="r" value="within"><div><div class="t">I've moved to another address in Tara</div><div class="s">Tell us your new address.</div></div></label>
-  <label class="opt"><input type="radio" name="r" value="left"><div><div class="t">I still live here, but someone in my household has left</div><div class="s">Tell us who.</div></div></label>
-  <label class="opt"><input type="radio" name="r" value="owner"><div><div class="t">I own the property but no longer live there</div><div class="s">Optional: your tenant's name and contact, so we can welcome them.</div></div></label>
-  <label class="opt"><input type="radio" name="r" value="died"><div><div class="t">I'm answering for a member who has passed away</div></div></label>
-  <label class="opt"><input type="radio" name="r" value="remove"><div><div class="t">I still live here, but please remove me from TNHW</div></div></label>
-  <div class="lbl" id="dlbl">Details (new address, names, date moved)</div>
-  <textarea id="d" maxlength="1500" placeholder="e.g. Moved to Somerset West in November"></textarea>
-  <button type="submit" id="go">Submit</button>
- </form>
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #1c1c1c; background: #ffffff; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #ececea; background: #ffffff">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+<img src="assets/logo.png" alt="Tara Neighbourhood Watch" style="height: 46px; width: auto">
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px; font-weight: 500">
+<a href="index.html#about" style="text-decoration: none">About</a>
+<a href="volunteer.html" style="text-decoration: none">Volunteer</a>
+<a href="sponsors.html" style="text-decoration: none">Sponsor us</a>
+<a href="faq.html" style="text-decoration: none">FAQ</a>
+<a href="numbers.html" style="text-decoration: none">Important numbers</a>
+<a href="#contact" style="text-decoration: none">Contact</a>
+<a class="btn line" href="members.html" style="min-height: 44px; font-size: 15px">Members</a>
+<a class="btn dark" href="become-a-member.html" style="min-height: 44px; font-size: 15px">Join</a>
+</nav>
 </div>
-<div class="foot">Tara Neighbourhood Watch · DCS 15/18/657 · PBO 930071338 · taranhw.co.za</div>
-<script>
-const KEY=new URLSearchParams(location.hash.slice(1)).get("k")||"";
-const API="https://www.zohoapis.com/crm/v7/functions/address_checkin_api/actions/execute?auth_type=apikey&zapikey="+encodeURIComponent(KEY);
-const q=new URLSearchParams(location.search), id=q.get("id")||"", t=q.get("t")||"", r=(q.get("r")||"").toLowerCase();
-const $=x=>document.getElementById(x);
-const MSG={yes:"Thank you. We've confirmed that you still live at the address in our email, and that you're still part of Tara Neighbourhood Watch. There's nothing else to do.",
- other:"Thank you, we've received your answer. A committee member will update our records and may contact you if we need anything else."};
-function show(el){["busy","thanks","bad","form"].forEach(x=>$(x).classList.add("hide"));$(el).classList.remove("hide");}
-async function send(code,details){
- const u=API+"&id="+encodeURIComponent(id)+"&t="+encodeURIComponent(t)+"&r="+encodeURIComponent(code)+"&d="+encodeURIComponent(details||"");
- try{await fetch(u,{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store"}); return "ok";}catch(e){return "error";}
-}
-async function finish(code,details){
- show("busy"); const out=await send(code,details);
- if(out==="ok"){$("thanks").textContent=code==="yes"?MSG.yes:MSG.other;show("thanks");}
- else if(out==="invalid"){show("bad");}
- else{$("bad").textContent="Something went wrong while saving your answer. Please try again in a minute, or reply to our email.";show("bad");}
-}
-if(!id||!t||!KEY){show("bad");}
-else if(r==="yes"){finish("yes");}
-else{show("form");}
-$("form").addEventListener("submit",e=>{e.preventDefault();const c=document.querySelector("input[name=r]:checked");
- if(!c){alert("Please choose what has changed.");return;} $("go").disabled=true; finish(c.value,$("d").value.trim());});
-</script>
+</header>
+
+<section style="background: #fafaf7; border-bottom: 1px solid #ececea">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 72px; padding-bottom: 72px">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 22px">
+<span class="tag"></span>
+<h1 class="h" style="margin: 0; font-size: 56px; line-height: 1.04; font-weight: 800; color: #141414; letter-spacing: -0.5px">Safer together, street by street.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #3d3d3a; max-width: 560px">Tara Neighbourhood Watch is run by volunteer residents of Tara, Durbanville. We watch, report and respond together with SAPS and our security partners, so every household is safer.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
+<a class="btn dark" href="become-a-member.html">Become a member</a>
+<a class="btn line" href="members.html">Members area</a>
+<a class="btn line" href="https://derekgerber7-dot.github.io/tnhw-checkin/update.html">Update my details</a>
+</div>
+</div>
+<div style="flex: 0 1 340px; display: flex; justify-content: center">
+<img src="assets/eye.png" alt="" style="width: 320px; height: auto">
+</div>
+</div>
+</section>
+
+<section aria-label="Emergency" style="background: #ffffff; border-bottom: 1px solid #ececea">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding-top: 18px; padding-bottom: 18px; font-size: 15px">
+<strong class="h" style="font-size: 16px; color: #141414">In an emergency</strong>
+<span>1. Press your alarm or call your armed response company.</span>
+<span>2. SAPS: <a href="tel:10111" style="font-weight: 600">10111</a></span>
+<span>3. Members: post in the TNHW Responder group.</span>
+</div>
+</section>
+
+<section id="about" class="wrap" style="padding-top: 80px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span class="tag"></span>
+<h2 class="h" style="margin: 0; font-size: 36px; font-weight: 800; color: #141414">What we do</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3d3d3a">Founded in June 2020, Tara NHW is registered with the Durbanville Community Policing Forum and accredited by the Department of Community Safety.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div class="card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><h3 class="h" style="margin: 0; font-size: 20px; color: #141414">Detect</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #45453f">Cameras, virtual patrollers and residents spot suspicious activity before it becomes a crime.</p></div>
+<div class="card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.2V4z"/></svg><h3 class="h" style="margin: 0; font-size: 20px; color: #141414">Inform</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #45453f">Our WhatsApp community and street groups keep every household up to date on incidents and news.</p></div>
+<div class="card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.7l6.8-3.4M8.6 13.3l6.8 3.4"/></svg><h3 class="h" style="margin: 0; font-size: 20px; color: #141414">Co-ordinate</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #45453f">We work directly with SAPS, our response team and security companies so incidents get a fast response.</p></div>
+<div class="card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><h3 class="h" style="margin: 0; font-size: 20px; color: #141414">Look after homes</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #45453f">Extra eyes on your home while you are away, plus vehicle and foot patrols through the area.</p></div>
+</div>
+</section>
+
+<section id="online" style="padding-top: 60px; padding-bottom: 80px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span class="tag"></span>
+<h2 class="h" style="margin: 0; font-size: 36px; font-weight: 800; color: #141414">Everything for members, online</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3d3d3a">No paper forms. What you send here goes straight to our membership records, and every change is checked before it is applied.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<a class="card" href="become-a-member.html" style="text-decoration: none"><span style="font-size: 13px; font-weight: 600; color: #6b5c00; letter-spacing: 0.6px">NEW RESIDENTS</span><h3 class="h" style="margin: 0; font-size: 22px; color: #141414">Become a member</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #45453f">Tell us who you are and where you live. We email you a personal link to finish joining.</p><span style="font-weight: 600; font-size: 15px">Start joining →</span></a>
+<a class="card" href="members.html" style="text-decoration: none"><span style="font-size: 13px; font-weight: 600; color: #6b5c00; letter-spacing: 0.6px">MEMBER PORTAL</span><h3 class="h" style="margin: 0; font-size: 22px; color: #141414">Payments, statements and certificates (opening soon)</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #45453f">See your contributions, ask for a statement, download your Section 18A tax certificate or cancel a debit order.</p><span style="font-weight: 600; font-size: 15px">Sign in →</span></a>
+<a class="card" href="https://derekgerber7-dot.github.io/tnhw-checkin/update.html" style="text-decoration: none"><span style="font-size: 13px; font-weight: 600; color: #6b5c00; letter-spacing: 0.6px">ANY MEMBER</span><h3 class="h" style="margin: 0; font-size: 22px; color: #141414">Update my details</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #45453f">New phone number or email? Send it here and confirm it from the email address we already have.</p><span style="font-weight: 600; font-size: 15px">Update details →</span></a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 12px; background: #fafaf7; border: 1px solid #ececea"><strong class="h" style="font-size: 16px; color: #141414">Debit order</strong><span style="font-size: 14px; line-height: 1.5; color: #45453f">Set up your monthly contribution from the personal link we email you.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 12px; background: #fafaf7; border: 1px solid #ececea"><strong class="h" style="font-size: 16px; color: #141414">2026 constitution</strong><span style="font-size: 14px; line-height: 1.5; color: #45453f">Read and adopt it from your personal link. It lets members elect the committee.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 12px; background: #fafaf7; border: 1px solid #ececea"><strong class="h" style="font-size: 16px; color: #141414">Address check-in</strong><span style="font-size: 14px; line-height: 1.5; color: #45453f">Twice a year, in March and September, one click confirms you still live there.</span></div>
+</div>
+</div>
+</section>
+
+<section style="background: #fafaf7; border-top: 1px solid #ececea; border-bottom: 1px solid #ececea">
+<div class="wrap" style="padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px">
+<h2 class="h" style="margin: 0; font-size: 36px; font-weight: 800; color: #141414">How joining works</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px">
+<li style="display: flex; flex-direction: column; gap: 8px"><span class="h" style="width: 40px; height: 40px; border-radius: 50%; background: #FFE500; color: #141414; display: flex; align-items: center; justify-content: center; font-weight: 800">1</span><strong style="font-size: 17px">Fill in the form</strong><span style="font-size: 15px; line-height: 1.55; color: #45453f">Your name, contact details and address. It takes two minutes.</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span class="h" style="width: 40px; height: 40px; border-radius: 50%; background: #FFE500; color: #141414; display: flex; align-items: center; justify-content: center; font-weight: 800">2</span><strong style="font-size: 17px">Get your personal link</strong><span style="font-size: 15px; line-height: 1.55; color: #45453f">We email it the next morning. Upload your ID and proof of address, and adopt the constitution.</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span class="h" style="width: 40px; height: 40px; border-radius: 50%; background: #FFE500; color: #141414; display: flex; align-items: center; justify-content: center; font-weight: 800">3</span><strong style="font-size: 17px">Your street captain confirms</strong><span style="font-size: 15px; line-height: 1.55; color: #45453f">A neighbour on your street checks that you live there.</span></li>
+<li style="display: flex; flex-direction: column; gap: 8px"><span class="h" style="width: 40px; height: 40px; border-radius: 50%; background: #FFE500; color: #141414; display: flex; align-items: center; justify-content: center; font-weight: 800">4</span><strong style="font-size: 17px">Welcome to the watch</strong><span style="font-size: 15px; line-height: 1.55; color: #45453f">You join the WhatsApp community and your street group. Contributing members also join the Responder group.</span></li>
+</ol>
+<div><a class="btn dark" href="become-a-member.html">Become a member</a></div>
+</div>
+</section>
+
+<section aria-label="Our watch in numbers" class="wrap" style="padding-top: 56px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 20px">
+<span class="tag"></span>
+<h2 class="h" style="margin: 0; font-size: 34px; color: #141414">Our watch in numbers</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<div class="card" style="flex: 1 1 200px"><span style="font-size: 13px; font-weight: 600; color: #6b5c00; letter-spacing: 0.6px">MEMBERS</span><strong class="h" style="font-size: 44px; color: #141414; line-height: 1">265</strong><span style="font-size: 15px; color: #45453f">Residents on our roll</span></div>
+<div class="card" style="flex: 1 1 200px"><span style="font-size: 13px; font-weight: 600; color: #6b5c00; letter-spacing: 0.6px">MEMBER HOUSEHOLDS</span><strong class="h" style="font-size: 44px; color: #141414; line-height: 1">189</strong><span style="font-size: 15px; color: #45453f">of 421 residential properties in Tara</span><div role="img" aria-label="About 4 in 10 homes have a member" style="height: 12px; border: 1.5px solid #141414; border-radius: 999px; overflow: hidden; background: #ffffff; margin-top: 6px"><div style="width: 37%; height: 100%; background: #141414"></div></div><span style="font-size: 13px; color: #6b6b64">About 4 in 10 homes have a member</span></div>
+<div class="card" style="flex: 2 1 380px; gap: 12px"><span style="font-size: 13px; font-weight: 600; color: #6b5c00; letter-spacing: 0.6px">2026 CONSTITUTION ADOPTED</span>
+<div style="display: flex; align-items: baseline; gap: 10px"><strong class="h" style="font-size: 44px; color: #141414; line-height: 1">88</strong><span style="font-size: 15px; color: #45453f">of 265 members (33%)</span></div>
+<div role="img" aria-label="88 of 265 members have adopted" style="height: 14px; border: 1.5px solid #141414; border-radius: 999px; overflow: hidden; background: #ffffff"><div style="width: 33%; height: 100%; background: #FFE500; border-right: 1.5px solid #141414"></div></div>
+<div role="img" aria-label="Running total of adoptions from 17 to 27 December" style="display: flex; gap: 6px; height: 120px; align-items: flex-end; margin-top: 4px"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%"><span style="font-size:12px;font-weight:600;color:#141414">29</span><div style="width:70%;height:33%;background:#141414;border-radius:4px 4px 0 0;min-height:4px"></div><span style="font-size:11px;color:#6b6b64">17 Dec</span></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%"><span style="font-size:12px;font-weight:600;color:#141414">41</span><div style="width:70%;height:47%;background:#141414;border-radius:4px 4px 0 0;min-height:4px"></div><span style="font-size:11px;color:#6b6b64">18</span></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%"><span style="font-size:12px;font-weight:600;color:#141414">50</span><div style="width:70%;height:57%;background:#141414;border-radius:4px 4px 0 0;min-height:4px"></div><span style="font-size:11px;color:#6b6b64">19</span></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%"><span style="font-size:12px;font-weight:600;color:#141414">51</span><div style="width:70%;height:58%;background:#141414;border-radius:4px 4px 0 0;min-height:4px"></div><span style="font-size:11px;color:#6b6b64">20</span></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%"><span style="font-size:12px;font-weight:600;color:#141414">56</span><div style="width:70%;height:64%;background:#141414;border-radius:4px 4px 0 0;min-height:4px"></div><span style="font-size:11px;color:#6b6b64">21</span></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%"><span style="font-size:12px;font-weight:600;color:#141414">65</span><div style="width:70%;height:74%;background:#141414;border-radius:4px 4px 0 0;min-height:4px"></div><span style="font-size:11px;color:#6b6b64">22</span></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%"><span style="font-size:12px;font-weight:600;color:#141414">78</span><div style="width:70%;height:89%;background:#141414;border-radius:4px 4px 0 0;min-height:4px"></div><span style="font-size:11px;color:#6b6b64">23</span></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%"><span style="font-size:12px;font-weight:600;color:#141414">87</span><div style="width:70%;height:99%;background:#141414;border-radius:4px 4px 0 0;min-height:4px"></div><span style="font-size:11px;color:#6b6b64">24</span></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%"><span style="font-size:12px;font-weight:600;color:#141414">88</span><div style="width:70%;height:100%;background:#141414;border-radius:4px 4px 0 0;min-height:4px"></div><span style="font-size:11px;color:#6b6b64">27</span></div></div>
+<span style="font-size: 13px; color: #6b6b64">Running total since the adoption emails went out on 17 December. Goal: every member by 28 February.</span>
+</div>
+</div>
+<span style="font-size: 13px; color: #6b6b64">From our membership records, 27 December 2026.</span>
+</section>
+
+
+
+<section id="volunteer" class="wrap" style="padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
+<span class="tag"></span>
+<h2 class="h" style="margin: 0; font-size: 36px; font-weight: 800; color: #141414">Volunteer with us</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3d3d3a">The watch is run entirely by residents. Give an hour a month, or more if you can, and choose the role that suits you.</p>
+</div>
+<a class="btn dark" href="volunteer.html">I want to volunteer</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div class="card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><rect x="2" y="9" width="20" height="8" rx="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 9l2-4h10l2 4"/></svg><h3 class="h" style="margin: 0; font-size: 20px; color: #141414">Housekeeping patrol</h3><span style="font-size: 13px; font-weight: 600; color: #6b5c00; letter-spacing: 0.4px">ONE HOUR A MONTH</span><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #45453f">Drive the neighbourhood and check for open garages and gates, bicycles left outside and faulty street lights.</p></div>
+<div class="card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><h3 class="h" style="margin: 0; font-size: 20px; color: #141414">Response member</h3><span style="font-size: 13px; font-weight: 600; color: #6b5c00; letter-spacing: 0.4px">WHEN AN INCIDENT HAPPENS</span><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #45453f">Guard street entrances and the greenbelt during a live incident, as eyes and ears for armed response and SAPS.</p></div>
+<div class="card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3 class="h" style="margin: 0; font-size: 20px; color: #141414">Virtual patroller</h3><span style="font-size: 13px; font-weight: 600; color: #6b5c00; letter-spacing: 0.4px">ONE EVENING A MONTH</span><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #45453f">Watch camera alerts and panic messages from home, and pass them to armed response. You can sleep; alerts wake you.</p></div>
+<div class="card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><h3 class="h" style="margin: 0; font-size: 20px; color: #141414">Street captain</h3><span style="font-size: 13px; font-weight: 600; color: #6b5c00; letter-spacing: 0.4px">A FEW MINUTES A WEEK</span><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #45453f">Be the contact for your street: welcome new neighbours, confirm addresses and share news with your street group.</p></div>
+</div>
+</section>
+
+<section id="areas" class="wrap" style="padding-top: 72px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<figure style="flex: 1 1 420px; margin: 0; display: flex; flex-direction: column; gap: 10px">
+<img src="assets/map.png" alt="Map of the Tara neighbourhood in Durbanville, bounded by Langeberg Road to the north-east, the R300 reserve to the east, Legato Road to the south and Fairtrees Road to the west" style="width: 100%; height: auto; border-radius: 16px; border: 1px solid #e4e4e0; display: block">
+<figcaption style="font-size: 13px; color: #55554f">The shaded area is the Tara neighbourhood watch area.</figcaption>
+</figure>
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 18px">
+<span class="tag"></span>
+<h2 class="h" style="margin: 0; font-size: 36px; font-weight: 800; color: #141414">Our neighbourhood</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3d3d3a">Tara lies in Durbanville, between Langeberg Road, the R300 reserve, Legato Road and Fairtrees Road. If you live inside these roads, you can join the watch.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 15px">
+<div style="padding: 12px 14px; border-radius: 10px; background: #fafaf7; border: 1px solid #ececea"><strong style="display: block; font-size: 12px; letter-spacing: 0.6px; color: #6b5c00">NORTH-EAST</strong>Langeberg Road</div>
+<div style="padding: 12px 14px; border-radius: 10px; background: #fafaf7; border: 1px solid #ececea"><strong style="display: block; font-size: 12px; letter-spacing: 0.6px; color: #6b5c00">EAST</strong>R300 reserve</div>
+<div style="padding: 12px 14px; border-radius: 10px; background: #fafaf7; border: 1px solid #ececea"><strong style="display: block; font-size: 12px; letter-spacing: 0.6px; color: #6b5c00">SOUTH</strong>Legato Road</div>
+<div style="padding: 12px 14px; border-radius: 10px; background: #fafaf7; border: 1px solid #ececea"><strong style="display: block; font-size: 12px; letter-spacing: 0.6px; color: #6b5c00">WEST</strong>Fairtrees Road</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #45453f">Each street has its own WhatsApp group and street captain. Durbanville Country Estate and Fairtrees Park join through their trustees and HOA.</p>
+<ul aria-label="Streets" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+<li style="padding: 8px 14px; border: 1px solid #dcdcd6; border-radius: 999px; font-size: 14px">Tara Road</li>
+<li style="padding: 8px 14px; border: 1px solid #dcdcd6; border-radius: 999px; font-size: 14px">Uitsig Road</li>
+<li style="padding: 8px 14px; border: 1px solid #dcdcd6; border-radius: 999px; font-size: 14px">Pioneer Road</li>
+<li style="padding: 8px 14px; border: 1px solid #dcdcd6; border-radius: 999px; font-size: 14px">Constantia Road</li>
+<li style="padding: 8px 14px; border: 1px solid #dcdcd6; border-radius: 999px; font-size: 14px">Constantia Mews</li>
+<li style="padding: 8px 14px; border: 1px solid #dcdcd6; border-radius: 999px; font-size: 14px">Roosmaryn Street</li>
+<li style="padding: 8px 14px; border: 1px solid #dcdcd6; border-radius: 999px; font-size: 14px">Catherine Estate</li>
+<li style="padding: 8px 14px; border: 1px solid #dcdcd6; border-radius: 999px; font-size: 14px">Lynwood</li>
+<li style="padding: 8px 14px; border: 1px solid #dcdcd6; border-radius: 999px; font-size: 14px">Krisant</li>
+<li style="padding: 8px 14px; border: 1px solid #dcdcd6; border-radius: 999px; font-size: 14px">Durbanville Country Estate</li>
+<li style="padding: 8px 14px; border: 1px solid #dcdcd6; border-radius: 999px; font-size: 14px">Fairtrees Park</li>
+</ul>
+</div>
+</section>
+
+<footer id="contact" style="border-top: 1px solid #ececea; background: #ffffff">
+<div class="wrap" style="padding-top: 48px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 14px; flex: 1 1 300px">
+<div style="display: flex; flex-direction: column; gap: 10px"><img src="assets/logo.png" alt="Tara Neighbourhood Watch" style="height: 52px; width: auto; align-self: flex-start"><span style="font-size: 14px; color: #55554f">Registered with Durbanville CPF · DOCS accredited</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; flex: 1 1 240px">
+<strong style="color: #141414">Contact</strong>
+<a href="mailto:info@taranhw.co.za">info@taranhw.co.za</a>
+<a href="mailto:finance@taranhw.co.za">finance@taranhw.co.za</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; flex: 1 1 240px">
+<strong style="font-size: 14px; color: #141414">Members</strong>
+<a href="become-a-member.html">Become a member</a>
+<a href="members.html">Members area</a>
+<a href="volunteer.html">Volunteer</a>
+<a href="numbers.html">Important numbers</a>
+<a href="faq.html">FAQ</a>
+<a href="sponsors.html">Sponsor the watch</a>
+<a href="https://derekgerber7-dot.github.io/tnhw-checkin/update.html">Update my details</a>
+</div>
+</div>
+<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #5f5f58">© 2026 Tara Neighbourhood Watch. We handle your personal information under POPIA and use it only to run the watch.</div>
+</footer>
+</div>
+
+<script src="assets/site.js"></script>
 </body>
 </html>
