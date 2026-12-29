@@ -3,7 +3,8 @@
 //   node scripts/issue-cards.js --apply links.csv --until 2028-02-28    makes the changes
 //   ... --only <CRM contact id>                      does it for one member
 // Settings: ZOHO_TNHW_CLIENT_ID, ZOHO_TNHW_CLIENT_SECRET, ZOHO_TNHW_REFRESH_TOKEN. For wallet links too: CARD_SECRET, BASE_URL.
-// The CRM adds new cards to the published list within 2 hours (function refresh_member_cards).
+// The CRM adds new cards to the published list within 2 hours (function refresh_member_cards),
+// and shows each member their link in the portal, under My Membership Card.
 // Members who already have a card keep it. Stopped cards stay stopped. Sends no email.
 import { randomBytes } from "node:crypto";
 import { writeFileSync } from "node:fs";
@@ -49,7 +50,10 @@ const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Johanne
 const todo = [];
 for (const m of members.filter((m) => m.Member_Card_Status !== "Stopped" && !m.Member_Card_Code)) {
   const card = { id: m.id, Member_Number: m.Member_Number || String(next++), Member_Card_Code: randomBytes(16).toString("hex"), Member_Card_Status: "Issued", Member_Card_Issued_On: today };
-  if (out) card.Member_Card_List_Entry = await buildEntry({ ...m, ...card }, until);
+  if (out) {
+    card.Member_Card_List_Entry = await buildEntry({ ...m, ...card }, until);
+    card.Member_Card_Valid_Until = until; // for the member portal; the date that counts is inside the entry
+  }
   todo.push(card);
 }
 console.log(`${members.length} qualify, ${members.filter((m) => !m.Email).length} without email, ${todo.length} need a new card`);
