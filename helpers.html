@@ -58,11 +58,11 @@
    <label for="mob" class="req">Mobile number you use on WhatsApp</label><input id="mob" type="tel" maxlength="20" autocomplete="tel" placeholder="082 123 4567">
    <label for="em" id="eml">Email</label><input id="em" type="email" maxlength="100" autocapitalize="off" autocomplete="email">
    <div data-for="sp c"><label for="co" class="req" id="col">Company</label><input id="co" maxlength="110" autocomplete="organization"></div>
-   <div data-for="p h"><label for="ad" class="req">Home address</label><input id="ad" maxlength="190" autocomplete="street-address" placeholder="House number, street, suburb"></div>
+   <div data-for="p h c"><label for="ad" class="req">Home address</label><input id="ad" maxlength="190" autocomplete="street-address" placeholder="House number, street, suburb"></div>
    <label for="hw" class="req" id="hwl">What do you help with?</label><textarea id="hw" maxlength="800"></textarea>
    <label for="wk">Who at the Watch do you work with?</label><input id="wk" maxlength="110">
   </fieldset>
-  <fieldset data-for="p h"><legend>Safety and screening</legend>
+  <fieldset data-for="p h c"><legend>Safety and screening</legend>
    <label for="idn" class="req">SA ID number (or passport number)</label><input id="idn" maxlength="25" autocomplete="off">
    <p class="small">We need this for screening. Only the Executive Committee sees it, and SAPS if they do the screening.</p>
    <label for="cv" class="req">In the past 5 years, were you convicted of a sexual offence, or a crime involving violence or dishonesty?</label>
@@ -76,13 +76,13 @@
   <fieldset><legend>What you agree to</legend>
    <div class="docs">
     <a data-for="p" href="docs/TNHW-Constitution-2026.pdf" target="_blank" rel="noopener">TNHW Constitution 2026 (opens in a new tab)</a>
-    <a data-for="p h" href="docs/TNHW-Code-of-Conduct-and-Indemnity-2026.pdf" target="_blank" rel="noopener">Code of Conduct and Indemnity (opens in a new tab)</a>
+    <a data-for="p h c" href="docs/TNHW-Code-of-Conduct-and-Indemnity-2026.pdf" target="_blank" rel="noopener">Code of Conduct and Indemnity (opens in a new tab)</a>
    </div>
    <label class="chk" data-for="p"><input type="checkbox" id="a_con"><span>I have read the TNHW Constitution 2026 and I accept it as a member of Tara Neighbourhood Watch.</span></label>
-   <label class="chk" data-for="p h"><input type="checkbox" id="a_cod"><span>I have read the Code of Conduct (Annexure A) and I will follow it whenever I help Tara Neighbourhood Watch.</span></label>
+   <label class="chk" data-for="p h c"><input type="checkbox" id="a_cod"><span>I have read the Code of Conduct (Annexure A) and I will follow it whenever I help Tara Neighbourhood Watch.</span></label>
    <label class="chk" data-for="p"><input type="checkbox" id="a_ind"><span>I have read the Volunteer Patroller and Responder Declaration and Indemnity (Annexure B) and I agree to it. I understand that I patrol at my own risk.</span></label>
    <label class="chk" data-for="p h c"><input type="checkbox" id="a_sec"><span>I will keep what I see and hear through the Watch confidential, including names, addresses, photos, camera footage and incident details. I will share it only with the Watch, SAPS or emergency services when it is needed, or when the law requires it. This still applies after I stop helping.</span></label>
-   <label class="chk" data-for="p h"><input type="checkbox" id="a_scr"><span>I am 18 or older. I agree that TNHW may screen me for criminal convictions, and may give SAPS my name and ID number to do this.</span></label>
+   <label class="chk" data-for="p h c"><input type="checkbox" id="a_scr"><span>I am 18 or older. I agree that TNHW may screen me for criminal convictions, and may give SAPS my name and ID number to do this.</span></label>
    <label class="chk"><input type="checkbox" id="a_pop"><span>I agree that TNHW may keep and use the information on this form to manage the people who help it, as its <a href="docs/TNHW-Privacy-Notice.pdf" target="_blank" rel="noopener">privacy notice</a> explains (POPIA).</span></label>
    <label for="sig" class="req">Type your full name as your signature</label><input id="sig" maxlength="110" autocomplete="off">
    <p class="note" id="wait"></p>
@@ -145,6 +145,13 @@ $("form").addEventListener("submit",async e=>{
  if(ok)done();
  else{$("go").disabled=false;$("go").textContent="Send my form";$("msg").textContent="Something went wrong and your form was not sent. Please try again in a minute, or email finance@taranhw.co.za.";}
 });
+// A personal link can carry answers we already have, in the fragment only, so they never reach a server log:
+// helpers.html#t=c&f=First&l=Last&m=mobile&e=email&o=organisation&h=how&w=works with
+const P=new URLSearchParams(location.hash.slice(1));
+const T={p:"Associate Patroller",h:"Associate Helper",c:"CPF or Neighbouring Watch",sp:"Service Provider"}[P.get("t")];
+if(T)document.querySelector('input[name=t][value="'+T+'"]').checked=true;
+for(const [k,i] of [["f","fn"],["l","ln"],["m","mob"],["e","em"],["o","co"],["h","hw"],["w","wk"],["a","ad"],["ec","ec"],["en","en"]])if(P.get(k))$(i).value=P.get(k);
+if(P.get("more"))document.querySelector(".intro").textContent="Thank you. What you already gave us is filled in. Please add the rest and send it again.";
 pick();
 </script>
 </body>
