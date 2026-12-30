@@ -19,3 +19,7 @@ Do not add a `CNAME` file until the taranhw.co.za DNS points at GitHub Pages: on
 ## Update my details (public link and QR code)
 
 `update.html` is one link for all members (no personal ID, no API key, shows nothing we hold). It posts to the CRM webform "Update my details", which logs an Address Check-in with Response "Details Update". The CRM function `process_details_update` finds the member and emails the address already on file; `confirm.html` (from that email) calls `details_update_confirm` to apply the change. A new address is never applied automatically, only flagged for checking.
+
+## Helpers and patrollers (public link)
+
+`helpers.html` is one link for people who help TNHW but aren't members yet (patrollers, helpers, service provider staff). No API key, shows nothing we hold. It posts to the CRM webform "Help Tara Neighbourhood Watch" (module Responder_Associates). Every entry is saved as Under Review and waits for screening and Exco approval; nobody becomes a member by sending it. If the wording people agree to changes, change `VERSION` too: the exact wording is stored on each record.
