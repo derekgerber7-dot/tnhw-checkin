@@ -97,10 +97,11 @@
 <script>
 // Public page, one link for everyone: it shows nothing we hold and carries no API key.
 // It posts to the CRM webform "Help Tara Neighbourhood Watch" (module Service Providers and Associates).
-// Every entry is saved as Under Review. Nobody becomes a member or is approved by sending this form.
+// The CRM function helper_step merges it with a record that has the same mobile number, lists what is missing and puts it
+// in Derek's Workqueue for approval. Nobody becomes a member or is approved by sending this form.
 // The values below are the webform's own public form ids, the same as in any embedded Zoho form.
 const VERSION="Form wording of 30 Dec 2026.";
-const FORM={xnQsjsdp:"d60d7f97255d14fee42698efece45c60750984cc3aa8ed3d6b628863dc55b1aa",zc_gad:"",xmIwtLD:"14999ae7cfd548b690e75465a9e7c7284d7ac3a3ae65cb79e3ba717e074e0589bdff1354ccb80b79dbc8ae4948f4fd3f",actionType:"Q3VzdG9tTW9kdWxlMTg=",returnURL:"null",aG9uZXlwb3Q:"",wFaTrisJS:"true",COBJ18CF2:"Under Review",COBJ18CF21:"Sign-up Form"};
+const FORM={xnQsjsdp:"d60d7f97255d14fee42698efece45c60750984cc3aa8ed3d6b628863dc55b1aa",zc_gad:"",xmIwtLD:"14999ae7cfd548b690e75465a9e7c7284d7ac3a3ae65cb79e3ba717e074e0589bdff1354ccb80b79dbc8ae4948f4fd3f",actionType:"Q3VzdG9tTW9kdWxlMTg=",returnURL:"null",aG9uZXlwb3Q:"",wFaTrisJS:"true",COBJ18CF2:"Form Received",COBJ18CF21:"Sign-up Form"};
 const TICKS={a_con:"COBJ18CF61",a_cod:"COBJ18CF58",a_ind:"COBJ18CF52",a_sec:"COBJ18CF62",a_scr:"COBJ18CF63",a_pop:"COBJ18CF54"};
 const $=x=>document.getElementById(x), v=x=>$(x).value.trim();
 const isEmail=s=>/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(s), digits=s=>s.replace(/\D/g,"").length;
