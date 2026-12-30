@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tara Neighbourhood Watch: helpers and patrollers</title>
+<link rel="icon" href="assets/favicon.png">
+<style>
+ body{margin:0;background:#eef0f3;font-family:Arial,Helvetica,sans-serif;color:#222}
+ .card{max-width:640px;margin:24px auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+ .logo{display:block;margin:0 auto 14px;width:240px;max-width:80%}
+ h1{font-size:22px;text-align:center;margin:6px 0 6px}
+ .intro{text-align:center;color:#555;margin:0 0 18px;line-height:1.45}
+ fieldset{border:1px solid #d5d9df;border-radius:8px;padding:12px 16px 16px;margin:0 0 16px;min-width:0}
+ legend{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#555;font-weight:bold;padding:0 6px}
+ label{display:block;font-size:14px;color:#444;margin:12px 0 4px}
+ input,select,textarea{width:100%;box-sizing:border-box;border:1px solid #c9ced6;border-radius:6px;padding:10px;font:inherit;font-size:16px;background:#fff}
+ textarea{min-height:64px}
+ .row{display:flex;gap:10px}.row>div{flex:1;min-width:0}.row>div.n{flex:0 0 110px}
+ .req::after{content:" *";color:#b42318}
+ .small{font-size:13px;color:#666;line-height:1.45;margin:6px 0 0}
+ .msg{color:#b42318;font-size:14px;line-height:1.4;margin:0 0 10px}
+ button{width:100%;background:#1e7e34;color:#fff;border:0;border-radius:8px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer}
+ button:disabled{opacity:.6}
+ .ok{background:#e8f5ec;border:1px solid #b7dfc3;border-radius:8px;padding:14px 16px;font-size:16px;line-height:1.5}
+ .foot{text-align:center;font-size:12px;color:#666;margin:18px 12px 30px}
+ .hp{position:absolute;left:-9999px}
+ .hide{display:none!important}
+ @media(max-width:520px){.card{margin:0;border-radius:0;padding:20px 16px}}
+ .chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;color:#222;line-height:1.45}
+ .chk input{width:20px;height:20px;margin:1px 0 0;flex:0 0 20px;accent-color:#1e7e34}
+ .opt{border:1px solid #c9ced6;border-radius:8px;padding:12px}
+ .docs a{display:block;border:1px solid #d5d9df;border-radius:8px;padding:12px;margin:8px 0;color:#1e5aa8}
+ .note{background:#f5f7fa;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.45;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="card">
+ <img class="logo" src="logo.png" alt="Tara Neighbourhood Watch">
+ <div id="thanks" class="ok hide" role="status"><b>Thank you, we've received your form.</b><br><br><span id="next"></span></div>
+ <form id="form" novalidate>
+  <h1>Helpers and patrollers</h1>
+  <p class="intro">Thank you for helping Tara Neighbourhood Watch. We need everyone who helps us on record, including people who live outside Tara. It takes about five minutes, and you don't need to pay anything.</p>
+  <p class="note" style="margin:0 0 16px"><b>Why we ask:</b> so we know who is helping, can check that everyone in our groups can be trusted, and know whom to call if something happens to you. We keep your information private and use it only for the neighbourhood watch.</p>
+  <fieldset id="how"><legend>How you help</legend>
+   <label class="chk opt"><input type="radio" name="t" value="Associate Patroller"><span><b>I patrol or respond to incidents</b><br>You join as a member and accept our constitution. You give your time instead of money.</span></label>
+   <label class="chk opt"><input type="radio" name="t" value="Associate Helper"><span><b>I help, but I don't patrol or respond</b><br>You go on record as an associate, not a member.</span></label>
+   <label class="chk opt"><input type="radio" name="t" value="Service Provider"><span><b>I work for a security company or another service provider</b><br>We arrange this with your company. We only need your details here.</span></label>
+  </fieldset>
+  <div id="rest" class="hide">
+  <fieldset><legend>Your details</legend>
+   <div class="row">
+    <div><label for="fn" class="req">First name</label><input id="fn" maxlength="40" autocomplete="given-name"></div>
+    <div><label for="ln" class="req">Surname</label><input id="ln" maxlength="70" autocomplete="family-name"></div>
+   </div>
+   <label for="mob" class="req">Mobile number you use on WhatsApp</label><input id="mob" type="tel" maxlength="20" autocomplete="tel" placeholder="082 123 4567">
+   <label for="em" id="eml">Email</label><input id="em" type="email" maxlength="100" autocapitalize="off" autocomplete="email">
+   <div data-for="sp"><label for="co" class="req">Company</label><input id="co" maxlength="110" autocomplete="organization"></div>
+   <div data-for="p h"><label for="ad" class="req">Home address</label><input id="ad" maxlength="190" autocomplete="street-address" placeholder="House number, street, suburb"></div>
+   <label for="hw" class="req" id="hwl">What do you help with?</label><textarea id="hw" maxlength="800"></textarea>
+   <label for="wk">Who at the Watch do you work with?</label><input id="wk" maxlength="110">
+  </fieldset>
+  <fieldset data-for="p h"><legend>Safety and screening</legend>
+   <label for="idn" class="req">SA ID number (or passport number)</label><input id="idn" maxlength="25" autocomplete="off">
+   <p class="small">We need this for screening. Only the Executive Committee sees it, and SAPS if they do the screening.</p>
+   <label for="cv" class="req">In the past 5 years, were you convicted of a sexual offence, or a crime involving violence or dishonesty?</label>
+   <select id="cv"><option value="">Choose…</option><option value="None in the past 5 years">No</option><option value="Please contact me">Yes, or I'm not sure: please contact me privately</option></select>
+   <div class="row">
+    <div><label for="ec" class="req">Emergency contact</label><input id="ec" maxlength="110"></div>
+    <div><label for="en" class="req">Their number</label><input id="en" type="tel" maxlength="20"></div>
+   </div>
+   <div data-for="p"><label for="vr">Vehicle registration, if you patrol by car</label><input id="vr" maxlength="40"></div>
+  </fieldset>
+  <fieldset><legend>What you agree to</legend>
+   <div class="docs">
+    <a data-for="p" href="docs/TNHW-Constitution-2026.pdf" target="_blank" rel="noopener">TNHW Constitution 2026 (opens in a new tab)</a>
+    <a data-for="p h" href="docs/TNHW-Code-of-Conduct-and-Indemnity-2026.pdf" target="_blank" rel="noopener">Code of Conduct and Indemnity (opens in a new tab)</a>
+   </div>
+   <label class="chk" data-for="p"><input type="checkbox" id="a_con"><span>I have read the TNHW Constitution 2026 and I accept it as a member of Tara Neighbourhood Watch.</span></label>
+   <label class="chk" data-for="p h"><input type="checkbox" id="a_cod"><span>I have read the Code of Conduct (Annexure A) and I will follow it whenever I help Tara Neighbourhood Watch.</span></label>
+   <label class="chk" data-for="p"><input type="checkbox" id="a_ind"><span>I have read the Volunteer Patroller and Responder Declaration and Indemnity (Annexure B) and I agree to it. I understand that I patrol at my own risk.</span></label>
+   <label class="chk" data-for="p h"><input type="checkbox" id="a_sec"><span>I will keep what I see and hear through the Watch confidential, including names, addresses, photos, camera footage and incident details. I will share it only with the Watch, SAPS or emergency services when it is needed, or when the law requires it. This still applies after I stop helping.</span></label>
+   <label class="chk" data-for="p h"><input type="checkbox" id="a_scr"><span>I am 18 or older. I agree that TNHW may screen me for criminal convictions, and may give SAPS my name and ID number to do this.</span></label>
+   <label class="chk"><input type="checkbox" id="a_pop"><span>I agree that TNHW may keep and use the information on this form to manage the people who help it, as its <a href="docs/TNHW-Privacy-Notice.pdf" target="_blank" rel="noopener">privacy notice</a> explains (POPIA).</span></label>
+   <label for="sig" class="req">Type your full name as your signature</label><input id="sig" maxlength="110" autocomplete="off">
+   <p class="note" id="wait"></p>
+  </fieldset>
+  <div class="hp" aria-hidden="true"><label for="web">Leave empty</label><input id="web" tabindex="-1" autocomplete="off"></div>
+  <p class="msg" id="msg" role="alert"></p>
+  <button type="submit" id="go">Send my form</button>
+  </div>
+ </form>
+</div>
+<div class="foot">Tara Neighbourhood Watch · DCS 15/18/657 · PBO 930071338 · taranhw.co.za</div>
+<script>
+// Public page, one link for everyone: it shows nothing we hold and carries no API key.
+// It posts to the CRM webform "Help Tara Neighbourhood Watch" (module Service Providers and Associates).
+// Every entry is saved as Under Review. Nobody becomes a member or is approved by sending this form.
+// The values below are the webform's own public form ids, the same as in any embedded Zoho form.
+const VERSION="Form wording of 30 Dec 2026.";
+const FORM={xnQsjsdp:"d60d7f97255d14fee42698efece45c60750984cc3aa8ed3d6b628863dc55b1aa",zc_gad:"",xmIwtLD:"14999ae7cfd548b690e75465a9e7c7284d7ac3a3ae65cb79e3ba717e074e0589bdff1354ccb80b79dbc8ae4948f4fd3f",actionType:"Q3VzdG9tTW9kdWxlMTg=",returnURL:"null",aG9uZXlwb3Q:"",wFaTrisJS:"true",COBJ18CF2:"Under Review",COBJ18CF21:"Sign-up Form"};
+const TICKS={a_con:"COBJ18CF61",a_cod:"COBJ18CF58",a_ind:"COBJ18CF52",a_sec:"COBJ18CF62",a_scr:"COBJ18CF63",a_pop:"COBJ18CF54"};
+const $=x=>document.getElementById(x), v=x=>$(x).value.trim();
+const isEmail=s=>/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(s), digits=s=>s.replace(/\D/g,"").length;
+const shown=el=>!el.closest(".hide");
+let kind="";
+function pick(){
+ const t=document.querySelector("input[name=t]:checked"); if(!t)return;
+ kind={"Associate Patroller":"p","Associate Helper":"h","Service Provider":"sp"}[t.value];
+ document.querySelectorAll("[data-for]").forEach(e=>e.classList.toggle("hide",!e.dataset.for.split(" ").includes(kind)));
+ $("eml").classList.toggle("req",kind==="p");
+ $("hwl").textContent=kind==="sp"?"What does your company do for the Watch?":kind==="p"?"When and where do you usually patrol or respond?":"What do you help with?";
+ const w=kind==="sp"?"We'll arrange the rest with your company.":"The Executive Committee looks at every form and does the screening before approving anyone. "+(kind==="p"?"You become a member once they approve it.":"You go on record as an associate once they approve it.");
+ $("wait").textContent=w; $("next").textContent=w+" We'll contact you if we need anything else.";
+ $("rest").classList.remove("hide"); $("msg").textContent="";
+}
+document.querySelectorAll("input[name=t]").forEach(r=>r.addEventListener("change",pick));
+$("form").addEventListener("submit",async e=>{
+ e.preventDefault(); if(!kind)return;
+ const bad=[], want=(id,n,ok)=>{if(shown($(id))&&!(ok?ok(v(id)):v(id)))bad.push(n);};
+ want("fn","your first name");want("ln","your surname");want("mob","your full mobile number",s=>digits(s)>=9);
+ want("em","a valid email",s=>s?isEmail(s):kind!=="p");
+ want("co","your company");want("ad","your home address");want("hw","what you help with");
+ want("idn","your ID or passport number",s=>s.length>=6&&(!/^[\d\s]+$/.test(s)||digits(s)===13));
+ want("cv","an answer about convictions");want("ec","an emergency contact");want("en","their full number",s=>digits(s)>=9);
+ const on=Object.keys(TICKS).filter(i=>shown($(i)));
+ if(on.some(i=>!$(i).checked))bad.push("a tick in every box under \u201cWhat you agree to\u201d");
+ want("sig","your typed signature",s=>s.length>=4);
+ if(bad.length){$("msg").textContent="Please give us: "+bad.join(", ")+".";return;}
+ $("msg").textContent="";
+ const done=()=>{$("form").classList.add("hide");$("thanks").classList.remove("hide");window.scrollTo(0,0);};
+ if($("web").value){done();return;}
+ const s=i=>shown($(i))?v(i):"";
+ // Keep the exact wording each person agreed to on their record.
+ const agreed=(VERSION+"\n"+on.map(i=>"- "+$(i).nextElementSibling.textContent.replace(/\s+/g," ").trim()).join("\n")).slice(0,1990);
+ const d={...FORM,"CustomModule Name":(v("fn")+" "+v("ln")).slice(0,118),COBJ18CF5:v("mob"),Email:v("em"),COBJ18CF6:s("ad"),COBJ18CF1:document.querySelector("input[name=t]:checked").value,COBJ18CF3:s("co"),COBJ18CF18:v("hw"),COBJ18CF17:v("wk"),COBJ18CF8:s("vr"),COBJ18CF13:s("idn"),COBJ18CF14:s("ec"),COBJ18CF15:s("en"),COBJ18CF16:s("cv"),COBJ18CF19:v("sig"),COBJ18CF20:agreed};
+ for(const i of on)d[TICKS[i]]="on";
+ const b=new FormData(); for(const [k,x] of Object.entries(d))b.append(k,x);
+ $("go").disabled=true;$("go").textContent="Sending…";
+ let ok=false;
+ try{const r=await fetch("https://crm.zoho.com/crm/WebForm",{method:"POST",body:b,cache:"no-cache"});const j=await r.json();ok=r.ok&&j.actionsubmit==="Splash Message"&&j.invalidCaptcha!=="true";}catch(err){}
+ if(ok)done();
+ else{$("go").disabled=false;$("go").textContent="Send my form";$("msg").textContent="Something went wrong and your form was not sent. Please try again in a minute, or email finance@taranhw.co.za.";}
+});
+pick();
+</script>
+</body>
+</html>
