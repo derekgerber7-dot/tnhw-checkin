@@ -1,4 +1,4 @@
-// Shared by the member's card, the store's check page and the publishing script (card-service/scripts/publish-cards.js).
+// Shared by the member's card, the store's check page and the script that issues cards (card-service/lib/home-card.js).
 //
 // Each member's link holds one secret (32 hex characters, Member Card Code in the CRM). Everything else is worked out from it:
 //   code     goes in the QR. It finds and unlocks the store's view of the card: first name, initial, member number.

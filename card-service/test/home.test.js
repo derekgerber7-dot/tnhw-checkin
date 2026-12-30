@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildList } from "../scripts/publish-cards.js";
+import { buildEntry, buildList } from "../lib/home-card.js";
 import { codeOf, idOf, viewKey, ownKey, unlock, signer, makeQr, checkQr } from "../../card/lib.js";
 
 const secret = "0123456789abcdef0123456789abcdef";
 const sam = { First_Name: "Sam", Last_Name: "Sample", Member_Number: "1001", Member_Card_Code: secret, Member_Card_Status: "Issued", Membership_Standing: "Active", Constitution_2026_Adopted: true };
-const list = (m = sam, good = "2099-01-01", until = "2099-01-01") => buildList([m], good, until);
+const list = async (m = sam, good = "2099-01-01", until = "2099-01-01") => buildList(m ? [await buildEntry(m, until)] : [], good);
 const code = await codeOf(secret);
 async function key() {
   const l = await list();
@@ -37,10 +37,9 @@ test("a screenshot, a wrong clock and a changed time are refused", async () => {
   assert.equal((await checkQr(old.join("."), l, now)).result, "invalid");
 });
 
-test("stopped, replaced, no longer qualifying, expired and made-up cards are not valid", async () => {
+test("stopped, replaced, expired and made-up cards are not valid", async () => {
   const qr = await makeQr(await key(), code);
-  for (const x of [{ Member_Card_Status: "Stopped" }, { Membership_Standing: "Pending" }, { Constitution_2026_Adopted: false }, { Member_Card_Code: "f".repeat(32) }, { Member_Card_Code: null }])
-    assert.equal((await checkQr(qr, await list({ ...sam, ...x }))).result, "invalid");
+  for (const m of [null, { ...sam, Member_Card_Code: "f".repeat(32) }]) assert.equal((await checkQr(qr, await list(m))).result, "invalid");
   assert.equal((await checkQr(qr, await list(sam, "2099-01-01", "2020-01-01"))).result, "invalid");
   for (const bad of ["", "x", `${"A".repeat(22)}.${"a".repeat(6)}.${"A".repeat(86)}`]) assert.equal((await checkQr(bad, await list())).result, "invalid");
 });

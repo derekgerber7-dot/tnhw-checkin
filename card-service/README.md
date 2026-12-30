@@ -6,10 +6,9 @@ Two kinds of card share the same member numbers and CRM fields: the **home scree
 
 Runs on GitHub Pages with no server. The member's link holds a secret. Their phone uses it to put a freshly signed QR code on the screen every 20 seconds. The store's check page (`check.html`) verifies the signature against `cards.json`, a scrambled list of live cards. It shows first name, initial and member number.
 
-1. `node scripts/issue-cards.js` lists who would get a card. `--apply links.csv` saves numbers and codes in the CRM.
-2. `node scripts/publish-cards.js <days> <valid until>` rewrites `card/cards.json` from the CRM. Commit and push it to `main`.
+**Issue:** `node scripts/issue-cards.js` lists who would get a card. `--apply links.csv --until YYYY-MM-DD` saves numbers, codes and list entries in the CRM and writes the personal links.
 
-**A CRM change (a stopped, replaced or no longer qualifying member) only takes effect once step 2 has been run and pushed.** If nobody refreshes the list within the given number of days, every card says "can't check".
+**Publish, stop, restart:** the CRM does this itself. When a member with a card is edited, and every 2 hours, the function `publish_member_cards` rebuilds `card/cards.json` and commits it to `main` with the GitHub key in the CRM variable `Card_Site_Key`. To stop a card, set Member Card Status to Stopped. A list older than 3 days makes every card say "can't check", so a broken update can't leave stopped cards working. If the list would lose more than half its cards at once, nothing is changed and the CRM emails finance@.
 
 ## Wallet card service
 
