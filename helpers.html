@@ -46,6 +46,7 @@
   <fieldset id="how"><legend>How you help</legend>
    <label class="chk opt"><input type="radio" name="t" value="Associate Patroller"><span><b>I patrol or respond to incidents</b><br>You join as a member and accept our constitution. You give your time instead of money.</span></label>
    <label class="chk opt"><input type="radio" name="t" value="Associate Helper"><span><b>I help, but I don't patrol or respond</b><br>You go on record as an associate, not a member.</span></label>
+   <label class="chk opt"><input type="radio" name="t" value="CPF or Neighbouring Watch"><span><b>I am a member of the CPF or a neighbouring neighbourhood watch</b><br>You go on record as a partner, not a member. If you also patrol in Tara for us, choose the first option.</span></label>
    <label class="chk opt"><input type="radio" name="t" value="Service Provider"><span><b>I work for a security company or another service provider</b><br>We arrange this with your company. We only need your details here.</span></label>
   </fieldset>
   <div id="rest" class="hide">
@@ -56,7 +57,7 @@
    </div>
    <label for="mob" class="req">Mobile number you use on WhatsApp</label><input id="mob" type="tel" maxlength="20" autocomplete="tel" placeholder="082 123 4567">
    <label for="em" id="eml">Email</label><input id="em" type="email" maxlength="100" autocapitalize="off" autocomplete="email">
-   <div data-for="sp"><label for="co" class="req">Company</label><input id="co" maxlength="110" autocomplete="organization"></div>
+   <div data-for="sp c"><label for="co" class="req" id="col">Company</label><input id="co" maxlength="110" autocomplete="organization"></div>
    <div data-for="p h"><label for="ad" class="req">Home address</label><input id="ad" maxlength="190" autocomplete="street-address" placeholder="House number, street, suburb"></div>
    <label for="hw" class="req" id="hwl">What do you help with?</label><textarea id="hw" maxlength="800"></textarea>
    <label for="wk">Who at the Watch do you work with?</label><input id="wk" maxlength="110">
@@ -80,7 +81,7 @@
    <label class="chk" data-for="p"><input type="checkbox" id="a_con"><span>I have read the TNHW Constitution 2026 and I accept it as a member of Tara Neighbourhood Watch.</span></label>
    <label class="chk" data-for="p h"><input type="checkbox" id="a_cod"><span>I have read the Code of Conduct (Annexure A) and I will follow it whenever I help Tara Neighbourhood Watch.</span></label>
    <label class="chk" data-for="p"><input type="checkbox" id="a_ind"><span>I have read the Volunteer Patroller and Responder Declaration and Indemnity (Annexure B) and I agree to it. I understand that I patrol at my own risk.</span></label>
-   <label class="chk" data-for="p h"><input type="checkbox" id="a_sec"><span>I will keep what I see and hear through the Watch confidential, including names, addresses, photos, camera footage and incident details. I will share it only with the Watch, SAPS or emergency services when it is needed, or when the law requires it. This still applies after I stop helping.</span></label>
+   <label class="chk" data-for="p h c"><input type="checkbox" id="a_sec"><span>I will keep what I see and hear through the Watch confidential, including names, addresses, photos, camera footage and incident details. I will share it only with the Watch, SAPS or emergency services when it is needed, or when the law requires it. This still applies after I stop helping.</span></label>
    <label class="chk" data-for="p h"><input type="checkbox" id="a_scr"><span>I am 18 or older. I agree that TNHW may screen me for criminal convictions, and may give SAPS my name and ID number to do this.</span></label>
    <label class="chk"><input type="checkbox" id="a_pop"><span>I agree that TNHW may keep and use the information on this form to manage the people who help it, as its <a href="docs/TNHW-Privacy-Notice.pdf" target="_blank" rel="noopener">privacy notice</a> explains (POPIA).</span></label>
    <label for="sig" class="req">Type your full name as your signature</label><input id="sig" maxlength="110" autocomplete="off">
@@ -107,11 +108,12 @@ const shown=el=>!el.closest(".hide");
 let kind="";
 function pick(){
  const t=document.querySelector("input[name=t]:checked"); if(!t)return;
- kind={"Associate Patroller":"p","Associate Helper":"h","Service Provider":"sp"}[t.value];
+ kind={"Associate Patroller":"p","Associate Helper":"h","CPF or Neighbouring Watch":"c","Service Provider":"sp"}[t.value];
  document.querySelectorAll("[data-for]").forEach(e=>e.classList.toggle("hide",!e.dataset.for.split(" ").includes(kind)));
  $("eml").classList.toggle("req",kind==="p");
- $("hwl").textContent=kind==="sp"?"What does your company do for the Watch?":kind==="p"?"When and where do you usually patrol or respond?":"What do you help with?";
- const w=kind==="sp"?"We'll arrange the rest with your company.":"The Executive Committee looks at every form and does the screening before approving anyone. "+(kind==="p"?"You become a member once they approve it.":"You go on record as an associate once they approve it.");
+ $("col").textContent=kind==="c"?"Name of your CPF or neighbourhood watch":"Company";
+ $("hwl").textContent=kind==="c"?"What is your role there?":kind==="sp"?"What does your company do for the Watch?":kind==="p"?"When and where do you usually patrol or respond?":"What do you help with?";
+ const w=kind==="c"?"The Executive Committee looks at every form before approving anyone. You go on record as a partner once they approve it.":kind==="sp"?"We'll arrange the rest with your company.":"The Executive Committee looks at every form and does the screening before approving anyone. "+(kind==="p"?"You become a member once they approve it.":"You go on record as an associate once they approve it.");
  $("wait").textContent=w; $("next").textContent=w+" We'll contact you if we need anything else.";
  $("rest").classList.remove("hide"); $("msg").textContent="";
 }
@@ -121,7 +123,7 @@ $("form").addEventListener("submit",async e=>{
  const bad=[], want=(id,n,ok)=>{if(shown($(id))&&!(ok?ok(v(id)):v(id)))bad.push(n);};
  want("fn","your first name");want("ln","your surname");want("mob","your full mobile number",s=>digits(s)>=9);
  want("em","a valid email",s=>s?isEmail(s):kind!=="p");
- want("co","your company");want("ad","your home address");want("hw","what you help with");
+ want("co",kind==="c"?"the name of your CPF or neighbourhood watch":"your company");want("ad","your home address");want("hw",kind==="c"?"your role there":"what you help with");
  want("idn","your ID or passport number",s=>s.length>=6&&(!/^[\d\s]+$/.test(s)||digits(s)===13));
  want("cv","an answer about convictions");want("ec","an emergency contact");want("en","their full number",s=>digits(s)>=9);
  const on=Object.keys(TICKS).filter(i=>shown($(i)));

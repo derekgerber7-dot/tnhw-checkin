@@ -22,4 +22,4 @@ Do not add a `CNAME` file until the taranhw.co.za DNS points at GitHub Pages: on
 
 ## Helpers and patrollers (public link)
 
-`helpers.html` is one link for people who help TNHW but aren't members yet (patrollers, helpers, service provider staff). No API key, shows nothing we hold. It posts to the CRM webform "Help Tara Neighbourhood Watch" (module Responder_Associates). Every entry is saved as Under Review and waits for screening and Exco approval; nobody becomes a member by sending it. If the wording people agree to changes, change `VERSION` too: the exact wording is stored on each record.
+`helpers.html` is one link for people who help TNHW but aren't members yet (patrollers, helpers, CPF or neighbouring watch members, service provider staff). No API key, shows nothing we hold. It posts to the CRM webform "Help Tara Neighbourhood Watch" (module Responder_Associates). Every entry is saved as Under Review and waits for screening and Exco approval; nobody becomes a member by sending it. If the wording people agree to changes, change `VERSION` too: the exact wording is stored on each record.
