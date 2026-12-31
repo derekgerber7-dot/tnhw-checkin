@@ -27,6 +27,7 @@ a{color:#111111}a:hover{color:#5a4a00}
 // Old address check-in links (?id=...&t=...) went to this page: send them on.
 (function(){var q=location.search;if(/[?&]id=/.test(q)&&/[?&]t=/.test(q)){location.replace('checkin.html'+q+location.hash);}})();
 </script>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1c1c1c; background: #ffffff">
@@ -36,6 +37,7 @@ a{color:#111111}a:hover{color:#5a4a00}
 <img src="assets/logo.png" alt="Tara Neighbourhood Watch" style="height: 46px; width: auto">
 </a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 15px; font-weight: 500">
+<a href="index.html" aria-current="page" style="text-decoration: none">Home</a>
 <a href="about.html" style="text-decoration: none">About us</a>
 <a href="area.html" style="text-decoration: none">Our area</a>
 <a href="progress.html" style="text-decoration: none">Progress</a>
