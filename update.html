@@ -8,6 +8,8 @@
 <style>
  body{margin:0;background:#eef0f3;font-family:Arial,Helvetica,sans-serif;color:#222}
  .card{max-width:640px;margin:24px auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+ .homelink{display:inline-block;font-size:15px;font-weight:600;color:#141414;text-decoration:none;padding:6px 0;margin-bottom:6px}
+ .homelink:hover{text-decoration:underline}
  .logo{display:block;margin:0 auto 14px;width:240px;max-width:80%}
  h1{font-size:22px;text-align:center;margin:6px 0 6px}
  .intro{text-align:center;color:#555;margin:0 0 18px;line-height:1.45}
@@ -28,10 +30,13 @@
  .hide{display:none}
  @media(max-width:520px){.card{margin:0;border-radius:0;padding:20px 16px}}
 </style>
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <div class="card">
- <img class="logo" src="logo.png" alt="Tara Neighbourhood Watch">
+ <a class="homelink" href="index.html">&larr; Home</a>
+ <a href="index.html" aria-label="Tara Neighbourhood Watch home page"><img class="logo" src="logo.png" alt="Tara Neighbourhood Watch"></a>
  <div id="thanks" class="ok hide" role="status"><b>Thank you, we've received your request.</b><br><br>If we have an email address for you, we've sent a message there. Press the button in it to confirm the change (check your junk folder too). If we don't, someone from the Watch will phone or WhatsApp you on the number we already have.<br><br>Your details stay as they are until the change is confirmed.</div>
  <form id="form" novalidate>
   <h1>Update my details</h1>

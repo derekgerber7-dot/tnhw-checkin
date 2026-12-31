@@ -8,6 +8,8 @@
 <style>
  body{margin:0;background:#eef0f3;font-family:Arial,Helvetica,sans-serif;color:#222}
  .card{max-width:520px;margin:24px auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08);text-align:center;line-height:1.5}
+ .homelink{display:inline-block;font-size:15px;font-weight:600;color:#141414;text-decoration:none;padding:6px 0;margin-bottom:6px}
+ .homelink:hover{text-decoration:underline}
  .logo{display:block;margin:0 auto 14px;width:240px;max-width:80%}
  h1{font-size:22px;margin:6px 0}
  button{width:100%;background:#1e7e34;color:#fff;border:0;border-radius:8px;padding:14px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
@@ -15,10 +17,13 @@
  .foot{text-align:center;font-size:12px;color:#666;margin:18px 12px 30px}
  .hide{display:none}
 </style>
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <div class="card">
- <img class="logo" src="logo.png" alt="Tara Neighbourhood Watch">
+ <a class="homelink" href="index.html">&larr; Home</a>
+ <a href="index.html" aria-label="Tara Neighbourhood Watch home page"><img class="logo" src="logo.png" alt="Tara Neighbourhood Watch"></a>
  <div id="ask"><h1>Confirm the new details</h1><p>Press the button to apply the changes listed in the email. If you didn't ask for them, just close this page.</p><button id="go">Yes, update the details</button></div>
  <div id="done" class="hide" role="status"><h1>Thank you</h1><p>Your confirmation has been sent. A new address is checked by the Watch before it's changed. Links work once and expire after 14 days.</p></div>
  <div id="bad" class="hide" role="alert"><h1>That didn't work</h1><p id="why">This link isn't complete. Please use the button in the email, or reply to that email and we'll help.</p></div>

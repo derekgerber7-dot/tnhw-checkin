@@ -8,6 +8,8 @@
 <style>
  body{margin:0;background:#eef0f3;font-family:Arial,Helvetica,sans-serif;color:#222}
  .card{max-width:760px;margin:24px auto;background:#fff;border-radius:10px;padding:24px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+ .homelink{display:inline-block;font-size:15px;font-weight:600;color:#141414;text-decoration:none;padding:6px 0;margin-bottom:6px}
+ .homelink:hover{text-decoration:underline}
  .logo{display:block;margin:0 auto 14px;width:240px;max-width:80%}
  h1{font-size:22px;text-align:center;margin:6px 0 6px}
  .intro{text-align:center;color:#555;margin:0 0 20px;line-height:1.45}
@@ -36,10 +38,13 @@
  .hide{display:none}
  @media(max-width:620px){.cols,.btns{flex-direction:column}}
 </style>
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <div class="card">
- <img class="logo" src="logo.png" alt="Tara Neighbourhood Watch">
+ <a class="homelink" href="index.html">&larr; Home</a>
+ <a href="index.html" aria-label="Tara Neighbourhood Watch home page"><img class="logo" src="logo.png" alt="Tara Neighbourhood Watch"></a>
  <div id="busy" class="hide">Sending…</div>
  <div id="thanks" class="ok hide"></div>
  <div id="bad" class="err hide">This link isn't valid or has expired. Please use the button in your latest email from Tara Neighbourhood Watch, or reply to that email and we'll help.</div>
